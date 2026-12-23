@@ -9,6 +9,7 @@ meta({
     src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Botafogo_Bay_and_Corcovado_viewed_from_Sugarloaf_Mountain%2C_Rio_de_Janeiro%2C_Brazil.jpg/1280px-Botafogo_Bay_and_Corcovado_viewed_from_Sugarloaf_Mountain%2C_Rio_de_Janeiro%2C_Brazil.jpg",
     alt: "Rio de Janeiro vista dal Pan di Zucchero",
     credito: "Wilfredo Rodríguez, CC0",
+    fuoco: "50% 10%",
   },
   frase: "Mare e dune a Jericoacoara, tre notti nella foresta amazzonica e Rio.",
   clima: "Secco a Jeri e a Rio, dove il mare è sui 22 °C. In Amazzonia caldo umido, con meno pioggia che nel resto dell'anno.",

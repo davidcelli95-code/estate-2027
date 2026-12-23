@@ -44,10 +44,10 @@ meta({
       lon: 80.76,
       foto: [
         {
-          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Sigiriya_depuis_Pidurangala_%282%29.jpg/1280px-Sigiriya_depuis_Pidurangala_%282%29.jpg",
-          alt: "Sigiriya all'alba da Pidurangala",
-          credito: "Ji-Elle, CC BY-SA 3.0",
-          fuoco: "50% 72%",
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Sigiriya_Rock_Fortress_View_from_Pidurangala_Rock.jpg/1280px-Sigiriya_Rock_Fortress_View_from_Pidurangala_Rock.jpg",
+          alt: "La rocca di Sigiriya e le montagne",
+          credito: "Gayomiw, CC BY-SA 4.0",
+          fuoco: "50% 52%",
         },
         {
           src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Minneriya_National_Park%2C_elephants_gathering.jpg/1280px-Minneriya_National_Park%2C_elephants_gathering.jpg",
