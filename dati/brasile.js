@@ -10,36 +10,99 @@ meta({
     alt: "Rio de Janeiro vista dal Pan di Zucchero",
     credito: "Wilfredo Rodríguez, CC0",
   },
-  galleria: [
-    {
-      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Anderps_067.JPG/960px-Anderps_067.JPG",
-      alt: "Pedra Furada, Jericoacoara",
-      credito: "Anderps, CC BY-SA 3.0",
-    },
-    {
-      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Lagoa_do_Para%C3%ADso_Jijoca_de_Jericoacoara.jpg/960px-Lagoa_do_Para%C3%ADso_Jijoca_de_Jericoacoara.jpg",
-      alt: "Lagoa do Paraíso, Jericoacoara",
-      credito: "C. R. Malaquias, CC BY-SA 4.0",
-    },
-    {
-      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Parque_Nacional_de_Anavilhanas_Silvio_Batista_Piotto_Junior_%2802%29.jpg/960px-Parque_Nacional_de_Anavilhanas_Silvio_Batista_Piotto_Junior_%2802%29.jpg",
-      alt: "Delfini rosa ad Anavilhanas",
-      credito: "Silvio Batista Piotto Junior, CC BY-SA 4.0",
-    },
-  ],
   frase: "Mare e dune a Jericoacoara, tre notti nella foresta amazzonica e Rio.",
   clima: "Secco a Jeri e a Rio, dove il mare è sui 22 °C. In Amazzonia caldo umido, con meno pioggia che nel resto dell'anno.",
   fuso: "5 ore indietro, 6 a Manaus",
-  pro: [
-    "Tre viaggi in uno: mare, foresta e città",
-    "Ad agosto è stagione secca quasi ovunque",
-    "È la meta con più vita la sera",
-  ],
+  pro: ["Tre viaggi in uno: mare, foresta e città", "Ad agosto è stagione secca quasi ovunque", "È la meta con più vita la sera"],
   contro: [
     "Due voli interni oltre a quello dall'Italia",
     "Febbre gialla raccomandata, malaria da valutare col medico",
     "A Rio, Fortaleza e Manaus la sera ci si muove in taxi",
   ],
+  // Le righe della tabella che mette a confronto le mete
+  inBreve: {
+    "Come ci si muove": "2 voli interni, poi transfer e taxi",
+    "Tempo ad agosto": "Secco a Jeri e a Rio, caldo umido nella foresta",
+    "Documenti e salute": "Passaporto. Febbre gialla raccomandata",
+  },
+  // Foto e posizione di ogni tappa. La prima foto è uno strato del ghiacciolo, la seconda sta nel giro
+  luoghi: {
+    Jericoacoara: {
+      lat: -2.795,
+      lon: -40.512,
+      foto: [
+        {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Anderps_067.JPG/1280px-Anderps_067.JPG",
+          alt: "La Pedra Furada a Jericoacoara",
+          credito: "Anderps, CC BY-SA 3.0",
+          fuoco: "50% 55%",
+        },
+        {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Lagoa_do_Para%C3%ADso_Jijoca_de_Jericoacoara.jpg/1280px-Lagoa_do_Para%C3%ADso_Jijoca_de_Jericoacoara.jpg",
+          alt: "Un'amaca nell'acqua della Lagoa do Paraíso",
+          credito: "C. R. Malaquias, CC BY-SA 4.0",
+          fuoco: "50% 60%",
+        },
+      ],
+    },
+    Manaus: {
+      lat: -3.119,
+      lon: -60.022,
+      foto: [
+        {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Amazon_Theatre%2C_Teatro_Amazonas._Manaus%2C_Brazil._01.jpg/1280px-Amazon_Theatre%2C_Teatro_Amazonas._Manaus%2C_Brazil._01.jpg",
+          alt: "Il Teatro Amazonas a Manaus",
+          credito: "Ridiculopathy, CC0",
+        },
+      ],
+    },
+    "Lodge nella foresta": {
+      lat: -2.62,
+      lon: -60.944,
+      foto: [
+        {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Amazon_CIAT_%283%29.jpg/1280px-Amazon_CIAT_%283%29.jpg",
+          alt: "La foresta amazzonica vicino a Manaus",
+          credito: "Neil Palmer/CIAT, CC BY-SA 2.0",
+        },
+        {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Parque_Nacional_de_Anavilhanas_Silvio_Batista_Piotto_Junior_%2802%29.jpg/1280px-Parque_Nacional_de_Anavilhanas_Silvio_Batista_Piotto_Junior_%2802%29.jpg",
+          alt: "Delfini rosa ad Anavilhanas",
+          credito: "Silvio Batista Piotto Junior, CC BY-SA 4.0",
+        },
+      ],
+    },
+    "Rio de Janeiro": {
+      lat: -22.985,
+      lon: -43.204,
+      foto: [
+        {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Praia_de_Ipanema_e_Leblon_e_Morro_Dois_Irm%C3%A3os_vista_da_Pedra_do_Arpoador.jpg/1280px-Praia_de_Ipanema_e_Leblon_e_Morro_Dois_Irm%C3%A3os_vista_da_Pedra_do_Arpoador.jpg",
+          alt: "Ipanema e il Morro Dois Irmãos dall'Arpoador",
+          credito: "Rafaelkatz, CC BY-SA 4.0",
+          fuoco: "50% 48%",
+        },
+        {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Arcos_da_Lapa_Final_de_Tarde_Rio_de_Janeiro.jpg/1280px-Arcos_da_Lapa_Final_de_Tarde_Rio_de_Janeiro.jpg",
+          alt: "Gli archi di Lapa a fine pomeriggio",
+          credito: "Maravilhas Mundo, CC BY-SA 4.0",
+          fuoco: "50% 55%",
+        },
+      ],
+    },
+    Fortaleza: {
+      lat: -3.728,
+      lon: -38.528,
+      foto: [
+        {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Beira_Mar_-_Praia_de_Iracema_-_Fortaleza.jpg/1280px-Beira_Mar_-_Praia_de_Iracema_-_Fortaleza.jpg",
+          alt: "Tramonto a Praia de Iracema, Fortaleza",
+          credito: "Joao Albuquerque, CC BY-SA 4.0",
+          fuoco: "50% 65%",
+        },
+      ],
+    },
+  },
   versioni: [
     {
       id: "13-notti",
@@ -52,9 +115,17 @@ meta({
           dal: "2027-08-01",
           notti: 4,
           alloggio: "jeri",
-          testo: "Volo in arrivo a Fortaleza alle 15:20, poi 5–6 ore di transfer privato: a Jeri verso le 21–22. Lagune, buggy tra le dune, kite, serate.",
+          testo:
+            "Volo in arrivo a Fortaleza alle 15:20, poi 5–6 ore di transfer privato: a Jeri verso le 21–22. Lagune, buggy tra le dune, kite, serate.",
         },
-        { dove: "Manaus", dal: "2027-08-05", notti: 1, alloggio: "manaus", testo: "Da Jeri si parte la mattina. Volo 21:35 → 00:05." },
+        {
+          dove: "Manaus",
+          dal: "2027-08-05",
+          notti: 1,
+          arrivo: "volo",
+          alloggio: "manaus",
+          testo: "Da Jeri si parte la mattina. Volo alle 21:35, arrivo alle 00:05.",
+        },
         {
           dove: "Lodge nella foresta",
           breve: "Foresta",
@@ -69,8 +140,9 @@ meta({
           breve: "Rio",
           dal: "2027-08-10",
           notti: 4,
+          arrivo: "volo",
           alloggio: "rio",
-          testo: "Volo 11:30 → 16:25. Cristo, Pan di Zucchero, Ipanema, Lapa. Il 14 si riparte alle 19:25.",
+          testo: "Volo alle 11:30, arrivo alle 16:25. Cristo, Pan di Zucchero, Ipanema, Lapa. Il 14 si riparte alle 19:25.",
         },
       ],
       voli: [
@@ -78,7 +150,7 @@ meta({
           da: "Roma",
           tratta: "Fiumicino–Fortaleza, Rio–Fiumicino con Iberia via Madrid",
           andata: "dom 1 ago 07:35 → 15:20 (12h45)",
-          ritorno: "sab 14 ago 19:25 → 13:55 (13h30)",
+          ritorno: "sab 14 ago 19:25 → 13:55 +1 (13h30)",
           prezzo: 1386,
           link: "https://www.skyscanner.it/trasporti/d/rome/2027-08-01/for/rioa/2027-08-14/rome/?adultsv2=5&cabinclass=economy&currency=EUR",
           scelto: true,
@@ -87,7 +159,7 @@ meta({
           da: "Milano",
           tratta: "Linate–Fortaleza, Rio–Linate con Iberia via Madrid",
           andata: "dom 1 ago 07:50 → 15:20 (12h30)",
-          ritorno: "sab 14 ago 19:25 → 14:00 (13h35)",
+          ritorno: "sab 14 ago 19:25 → 14:00 +1 (13h35)",
           prezzo: 1460,
           link: "https://www.skyscanner.it/trasporti/d/mila/2027-08-01/for/rioa/2027-08-14/mila/?adultsv2=5&cabinclass=economy&currency=EUR",
           scelto: true,
@@ -95,8 +167,8 @@ meta({
         {
           da: "Roma",
           tratta: "Come sopra, con una notte di scalo a Madrid",
-          andata: "sab 31 lug 20:25 → 15:20 (23h55)",
-          ritorno: "sab 14 ago 19:25 → 13:55 (13h30)",
+          andata: "sab 31 lug 20:25 → 15:20 +1 (23h55)",
+          ritorno: "sab 14 ago 19:25 → 13:55 +1 (13h30)",
           prezzo: 1255,
           link: "https://www.skyscanner.it/trasporti/d/rome/2027-07-31/for/rioa/2027-08-14/rome/?adultsv2=5&cabinclass=economy&currency=EUR",
           nota: "La più economica",
@@ -105,7 +177,7 @@ meta({
       voliInterni: [
         {
           tratta: "Fortaleza–Manaus, LATAM diretto",
-          quando: "gio 5 ago 21:35 → 00:05",
+          quando: "gio 5 ago 21:35 → 00:05 +1",
           prezzo: 144,
           link: "https://www.skyscanner.it/trasporti/voli/for/mao/270805/?adultsv2=5&cabinclass=economy&rtn=0&currency=EUR",
         },
@@ -123,9 +195,7 @@ meta({
         { voce: "Cibo e serate", da: 280, a: 520 },
         { voce: "Assicurazione, tasse, extra", da: 100, a: 170 },
       ],
-      avvisi: [
-        "Il primo giorno è lungo: quasi 13 ore di viaggio e poi 5–6 di strada. Il transfer serale va confermato prima di comprare il volo.",
-      ],
+      avvisi: ["Il primo giorno è lungo: quasi 13 ore di viaggio e poi 5–6 di strada. Il transfer serale va confermato prima di comprare il volo."],
     },
     {
       id: "14-notti",
@@ -145,12 +215,27 @@ meta({
           breve: "Foresta",
           dal: "2027-08-04",
           notti: 3,
+          arrivo: "volo",
           alloggio: "lodge",
-          testo: "Volo 07:35 → 10:45, poi trasferimento al lodge.",
+          testo: "Volo alle 07:35, arrivo alle 10:45, poi trasferimento al lodge.",
         },
         { dove: "Manaus", dal: "2027-08-07", notti: 1, alloggio: "manaus", testo: "Notte corta: il volo parte alle 03:50." },
-        { dove: "Fortaleza", dal: "2027-08-08", notti: 1, alloggio: "fortaleza", testo: "Arrivo alle 08:15, giornata tranquilla a Praia do Futuro." },
-        { dove: "Jericoacoara", breve: "Jeri", dal: "2027-08-09", notti: 4, alloggio: "jeri", testo: "Transfer di 5–6 ore. Lagune, dune, kite, serate." },
+        {
+          dove: "Fortaleza",
+          dal: "2027-08-08",
+          notti: 1,
+          arrivo: "volo",
+          alloggio: "fortaleza",
+          testo: "Arrivo alle 08:15, giornata tranquilla a Praia do Futuro.",
+        },
+        {
+          dove: "Jericoacoara",
+          breve: "Jeri",
+          dal: "2027-08-09",
+          notti: 4,
+          alloggio: "jeri",
+          testo: "Transfer di 5–6 ore. Lagune, dune, kite, serate.",
+        },
         { dove: "Fortaleza", dal: "2027-08-13", notti: 1, alloggio: "fortaleza", testo: "Ultima sera. Il 14 si vola alle 12:45." },
       ],
       voli: [
@@ -158,7 +243,7 @@ meta({
           da: "Roma",
           tratta: "Fiumicino–Rio, Fortaleza–Fiumicino con ITA, Azul e GOL via San Paolo",
           andata: "sab 31 lug 09:40 → 20:15 (15h35)",
-          ritorno: "sab 14 ago 12:45 → 11:35 (17h50)",
+          ritorno: "sab 14 ago 12:45 → 11:35 +1 (17h50)",
           prezzo: 1419,
           link: "https://www.skyscanner.it/trasporti/d/rome/2027-07-31/rioa/for/2027-08-14/rome/?adultsv2=5&cabinclass=economy&currency=EUR",
           scelto: true,
@@ -166,8 +251,8 @@ meta({
         {
           da: "Milano",
           tratta: "Linate–Rio, Fortaleza–Linate con ITA e GOL via Roma e San Paolo",
-          andata: "sab 31 lug 19:00 → 05:05 (15h05)",
-          ritorno: "sab 14 ago 12:45 → 15:10 (21h25)",
+          andata: "sab 31 lug 19:00 → 05:05 +1 (15h05)",
+          ritorno: "sab 14 ago 12:45 → 15:10 +1 (21h25)",
           prezzo: 1485,
           link: "https://www.skyscanner.it/trasporti/d/mila/2027-07-31/rioa/for/2027-08-14/mila/?adultsv2=5&cabinclass=economy&currency=EUR",
           scelto: true,
@@ -194,9 +279,7 @@ meta({
         { voce: "Cibo e serate", da: 300, a: 560 },
         { voce: "Assicurazione, tasse, extra", da: 100, a: 170 },
       ],
-      avvisi: [
-        "Il 4 agosto si atterra a Manaus alle 10:45, ma i lodge partono di solito verso le 9: serve un ritiro concordato.",
-      ],
+      avvisi: ["Il 4 agosto si atterra a Manaus alle 10:45, ma i lodge partono di solito verso le 9: serve un ritiro concordato."],
     },
   ],
   alloggi: {
@@ -341,13 +424,10 @@ meta({
     { titolo: "Niente auto a noleggio", testo: "A Jeri si arriva sulla sabbia: si va di transfer 4x4." },
     {
       titolo: "Salute",
-      testo: "Febbre gialla raccomandata per l'Amazzonia (CDC), almeno 10 giorni prima. La profilassi per la malaria la decide l'ambulatorio di medicina dei viaggiatori: andarci entro maggio.",
+      testo:
+        "Febbre gialla raccomandata per l'Amazzonia (CDC), almeno 10 giorni prima. La profilassi per la malaria la decide l'ambulatorio di medicina dei viaggiatori: andarci entro maggio.",
     },
   ],
-  documenti: [
-    "Passaporto con almeno 180 giorni di validità residua",
-    "Niente visto fino a 90 giorni",
-    "Assicurazione sanitaria con evacuazione",
-  ],
+  documenti: ["Passaporto con almeno 180 giorni di validità residua", "Niente visto fino a 90 giorni", "Assicurazione sanitaria con evacuazione"],
   notion: "https://app.notion.com/p/43f97b2a5b41812e8eaec587cc5ac288",
 });

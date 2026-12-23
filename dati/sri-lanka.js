@@ -6,30 +6,117 @@ meta({
   bandiera: "🇱🇰",
   colori: ["#F5A8CB", "#FFCF94"],
   foto: {
-    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Sigiriya_depuis_Pidurangala_%282%29.jpg/1280px-Sigiriya_depuis_Pidurangala_%282%29.jpg",
-    alt: "Sigiriya vista da Pidurangala",
-    credito: "Ji-Elle, CC BY-SA 3.0",
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Sigiriya%2C_taken_from_Pidurangala_Rock.jpg/1280px-Sigiriya%2C_taken_from_Pidurangala_Rock.jpg",
+    alt: "La rocca di Sigiriya vista da Pidurangala",
+    credito: "C. J. Hatton, CC BY-SA 4.0",
   },
-  galleria: [
-    {
-      src: "https://upload.wikimedia.org/wikipedia/commons/a/a8/Sigiriya_Lion_Rock_%2843143914520%29.jpg",
-      alt: "La rocca di Sigiriya",
-      credito: "David Stanley, CC BY 2.0",
-    },
-  ],
   frase: "Templi, elefanti, surf sulla costa est e treno tra le piantagioni di tè.",
   clima: "Costa est e nord in piena stagione, caldi e secchi. Sud e ovest invece hanno il monsone.",
   fuso: "3 ore e mezza avanti",
-  pro: [
-    "Sul posto costa pochissimo",
-    "Van con autista: nessuno guida",
-    "Arugam Bay ad agosto è il posto con più vita dell'isola",
-  ],
+  pro: ["Sul posto costa pochissimo", "Van con autista: nessuno guida", "Arugam Bay ad agosto è il posto con più vita dell'isola"],
   contro: [
     "Tante tappe: si cambia letto quasi ogni due notti",
     "Distanze corte ma strade lente",
     "Le spiagge famose del sud ad agosto non vanno bene",
   ],
+  // Le righe della tabella che mette a confronto le mete
+  inBreve: {
+    "Come ci si muove": "Van con autista, strade lente",
+    "Tempo ad agosto": "Caldo e secco a est, monsone a sud",
+    "Documenti e salute": "Passaporto ed ETA online",
+  },
+  // Foto e posizione di ogni tappa. La prima foto è uno strato del ghiacciolo, la seconda sta nel giro
+  luoghi: {
+    Negombo: {
+      lat: 7.211,
+      lon: 79.839,
+      foto: [
+        {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Boats_near_Negombo_beach%2C_Sri_Lanka.jpg/1280px-Boats_near_Negombo_beach%2C_Sri_Lanka.jpg",
+          alt: "Le barche a vela dei pescatori di Negombo",
+          credito: "Indi Samarajiva, CC BY 2.0",
+          fuoco: "50% 55%",
+        },
+      ],
+    },
+    Sigiriya: {
+      lat: 7.957,
+      lon: 80.76,
+      foto: [
+        {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Sigiriya_depuis_Pidurangala_%282%29.jpg/1280px-Sigiriya_depuis_Pidurangala_%282%29.jpg",
+          alt: "Sigiriya all'alba da Pidurangala",
+          credito: "Ji-Elle, CC BY-SA 3.0",
+          fuoco: "50% 72%",
+        },
+        {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Minneriya_National_Park%2C_elephants_gathering.jpg/1280px-Minneriya_National_Park%2C_elephants_gathering.jpg",
+          alt: "Il raduno degli elefanti a Minneriya",
+          credito: "Walter Gehr, CC BY-SA 4.0",
+          fuoco: "50% 55%",
+        },
+      ],
+    },
+    Nilaveli: {
+      lat: 8.687,
+      lon: 81.19,
+      foto: [
+        {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/The_Beauty_of_Pigeon_Island_-_Diving_Area.jpg/1280px-The_Beauty_of_Pigeon_Island_-_Diving_Area.jpg",
+          alt: "Pigeon Island, davanti a Nilaveli",
+          credito: "Mishen D. Perera, CC BY-SA 4.0",
+          fuoco: "50% 45%",
+        },
+        {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Dive_in_pigeon_island.jpg/1280px-Dive_in_pigeon_island.jpg",
+          alt: "Un sub tra i coralli di Pigeon Island",
+          credito: "Kalana Weeramuni, CC BY-SA 4.0",
+        },
+      ],
+    },
+    "Arugam Bay": {
+      lat: 6.845,
+      lon: 81.835,
+      foto: [
+        {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Beach_of_Arugam_Bay.jpg/1280px-Beach_of_Arugam_Bay.jpg",
+          alt: "La baia di Arugam",
+          credito: "Dennis Sylvester Hurd, CC0",
+          fuoco: "50% 55%",
+        },
+      ],
+    },
+    Ella: {
+      lat: 6.875,
+      lon: 81.047,
+      foto: [
+        {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Nine_Arch_Bridge_in_Ella.jpg/1280px-Nine_Arch_Bridge_in_Ella.jpg",
+          alt: "Il treno sul Nine Arch Bridge",
+          credito: "Dilshan255, CC BY-SA 4.0",
+          fuoco: "50% 45%",
+        },
+        {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Ella_Rock_from_Little_Adam%27s_Peak_-_panoramio_%281%29.jpg/1280px-Ella_Rock_from_Little_Adam%27s_Peak_-_panoramio_%281%29.jpg",
+          alt: "Ella Rock dal sentiero di Little Adam's Peak",
+          credito: "Tuderna, CC BY 3.0",
+          fuoco: "50% 60%",
+        },
+      ],
+    },
+    Kandy: {
+      lat: 7.293,
+      lon: 80.638,
+      foto: [
+        {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Elephants_of_Kandy_Esala_Perahera_%282%29.jpg/1280px-Elephants_of_Kandy_Esala_Perahera_%282%29.jpg",
+          alt: "Gli elefanti illuminati dell'Esala Perahera",
+          credito: "Daniel Liabeuf, CC BY-SA 3.0",
+          fuoco: "50% 35%",
+        },
+      ],
+    },
+  },
   versioni: [
     {
       id: "11-notti",
@@ -54,7 +141,7 @@ meta({
         {
           da: "Milano",
           tratta: "Bergamo–Colombo con Air Arabia via Sharjah, ritorno Qatar via Doha su Malpensa",
-          andata: "dom 1 ago 13:20 → 04:30 (11h40)",
+          andata: "dom 1 ago 13:20 → 04:30 +1 (11h40)",
           ritorno: "ven 13 ago 11:25 → 21:00 (13h05)",
           prezzo: 870,
           link: "https://www.skyscanner.it/trasporti/voli/mila/cmb/270801/270813/?adultsv2=5&cabinclass=economy&rtn=1&currency=EUR",
@@ -63,7 +150,7 @@ meta({
         {
           da: "Roma",
           tratta: "Fiumicino–Colombo con Air Arabia via Sharjah, ritorno Qatar via Doha",
-          andata: "dom 1 ago 22:00 → 14:15 (12h45)",
+          andata: "dom 1 ago 22:00 → 14:15 +1 (12h45)",
           ritorno: "ven 13 ago 11:25 → 20:55 (13h)",
           prezzo: 914,
           link: "https://www.skyscanner.it/trasporti/voli/rome/cmb/270801/270813/?adultsv2=5&cabinclass=economy&rtn=1&currency=EUR",
@@ -72,7 +159,7 @@ meta({
         {
           da: "Milano",
           tratta: "Bergamo–Colombo, Air Arabia via Sharjah",
-          andata: "dom 1 ago 13:20 → 04:30 (11h40)",
+          andata: "dom 1 ago 13:20 → 04:30 +1 (11h40)",
           ritorno: "ven 13 ago 03:10 → 12:30 (12h50)",
           prezzo: 812,
           link: "https://www.skyscanner.it/trasporti/voli/mila/cmb/270801/270813/?adultsv2=5&cabinclass=economy&rtn=1&currency=EUR",
@@ -260,11 +347,13 @@ meta({
   daSapere: [
     {
       titolo: "Esala Perahera a Kandy",
-      testo: "Grande processione notturna con danzatori ed elefanti. Per il 2027 stimiamo circa il 7–17 agosto: le date ufficiali non ci sono ancora.",
+      testo:
+        "Grande processione notturna con danzatori ed elefanti. Per il 2027 stimiamo circa il 7–17 agosto: le date ufficiali non ci sono ancora.",
     },
     {
       titolo: "Treno Kandy–Ella",
-      testo: "La linea è stata danneggiata dal ciclone di fine 2025. Il tratto panoramico Nanu Oya–Ella ha riaperto a giugno 2026: il resto va ricontrollato.",
+      testo:
+        "La linea è stata danneggiata dal ciclone di fine 2025. Il tratto panoramico Nanu Oya–Ella ha riaperto a giugno 2026: il resto va ricontrollato.",
     },
     {
       titolo: "Salute",
