@@ -151,7 +151,7 @@ button { cursor: pointer; }
 .etichette { height: calc(var(--w) * 2.2); display: flex; flex-direction: column; }
 .etichette li { flex: var(--n) 0 0; min-height: 0; border-top: 2px solid var(--mora); display: flex; } .etichette li:first-child { border-color: #0000; }
 .etichette a { flex: 1; display: flex; flex-wrap: wrap; align-content: center; align-items: baseline; gap: 0 10px; padding-left: 16px; text-decoration: none; line-height: 1.22; min-width: 0; }
-.etichette b { font-weight: 750; font-size: 1.12rem; } .etichette .una b { font-size: 1rem; font-weight: 600; }
+.etichette b { font-weight: 750; font-size: 1.12rem; } .etichette .una b { font-size: 1rem; font-weight: 600; } .etichette li:not(.una) small { flex-basis: 100%; }
 .etichette a:hover b { text-decoration: underline; }
 .larga { position: relative; } .larga img { height: min(60vh, 540px); min-height: 230px; }
 figcaption, .crediti { font-size: .86rem; color: var(--tenue); line-height: 1.4; } .larga figcaption { padding-top: 6px; }
@@ -173,7 +173,7 @@ figcaption, .crediti { font-size: .86rem; color: var(--tenue); line-height: 1.4;
 .quando { display: flex; align-items: center; gap: 10px; font-weight: 700; }
 .quando .nu { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; background: var(--mora); color: #fff; font-size: .9rem; font-weight: 800; line-height: 1; }
 .tappa h3 { font-size: clamp(1.6rem, 3vw, 2.05rem); margin: 8px 0 6px; }
-.tappa.una { display: grid; grid-template: auto auto 1fr auto / minmax(0, 1fr) 168px; column-gap: 22px; } .tappa.una > * { grid-column: 1; } .tappa.una .foto { grid-column: 2; grid-row: 1 / 4; margin: 0; } .tappa.una .foto img { aspect-ratio: 1; } .tappa.una .foto figcaption { display: none; } .tappa.una h3 { font-size: 1.45rem; } .tappa.una .dormire { grid-column: 1 / -1; grid-row: 4; }
+.tappa.una { display: grid; grid-template: auto auto 1fr auto / minmax(0, 1fr) 168px; column-gap: 22px; } .tappa.una > * { grid-column: 1; } .tappa.una .foto { grid-column: 2; grid-row: 1 / 4; margin: 0; } .tappa.una .foto img { aspect-ratio: 1; } .tappa.una .foto figcaption { display: none; } .tappa.una.piana { display: block; } .tappa.una h3 { font-size: 1.45rem; } .tappa.una .dormire { grid-column: 1 / -1; grid-row: 4; }
 .dormire { margin-top: 16px; } .dormire > p { margin-bottom: 8px; }
 .alloggio { display: grid; grid-template-columns: 148px minmax(0, 1fr) auto; gap: 2px 18px; align-items: center; text-decoration: none; background: var(--brina); border-radius: 4px 18px 18px 18px; overflow: hidden; padding-right: 18px; min-height: 76px; }
 .alloggio + .alloggio { margin-top: 10px; }
@@ -436,7 +436,7 @@ function paginaMeta(m, v) {
 }
 function tappa(m, v, t, i, d) {
   const f = luogo(m, t).foto || [], ff = f[1] || f[0];
-  return `<li class="tappa${t.notti === 1 ? " una" : ""}" id="tappa-${i + 1}" style="--s:${esc(d)}">${ff ? `<figure class="foto">${img(ff, t.notti === 1 ? "170px" : "(max-width: 860px) 100vw, 660px", true)}<figcaption>${esc(ff.alt)}</figcaption></figure>` : ""}
+  return `<li class="tappa${t.notti === 1 ? " una" : ""}${ff ? "" : " piana"}" id="tappa-${i + 1}" style="--s:${esc(d)}">${ff ? `<figure class="foto">${img(ff, t.notti === 1 ? "170px" : "(max-width: 860px) 100vw, 660px", true)}<figcaption>${esc(ff.alt)}</figcaption></figure>` : ""}
     <p class="quando"><span class="nu">${i + 1}</span>${periodo(t.dal, t.notti)}, ${nn(t.notti)}</p><h3 tabindex="-1">${esc(t.dove)}</h3><p>${esc(t.testo)}</p><div class="dormire" data-i="${i}">${dormire(m, v, i)}</div></li>`;
 }
 function alloggio(o, al, t) {
