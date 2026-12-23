@@ -51,17 +51,17 @@ button { cursor: pointer; }
 /* Il ghiacciolo: ogni strato è una tappa, alto quanto le notti */
 .gh { display: block; container-type: inline-size; position: relative; isolation: isolate; }
 .corpo { display: block; position: relative; aspect-ratio: 1 / var(--alto, 1.7); --m: 0px; transition: --m .32s cubic-bezier(.3, 1.4, .6, 1); }
-.ghiaccio, .strati { position: absolute; inset: 0; border-radius: 44cqw 44cqw 9cqw 9cqw; overflow: hidden;
-  --a: #0000 calc(var(--k) - 1px), #000 var(--k);
+.morso { position: absolute; inset: 0; /* tre cerchi: compaiono quando la meta è scelta */
   -webkit-mask: radial-gradient(circle at 92% 17cqw, #0000 calc(var(--k) - 1px), #000 var(--k)), radial-gradient(circle at 73% 1.5cqw, #0000 calc(var(--k) * .92 - 1px), #000 calc(var(--k) * .92)), radial-gradient(circle at 101% 38cqw, #0000 calc(var(--k) * .95 - 1px), #000 calc(var(--k) * .95));
   mask: radial-gradient(circle at 92% 17cqw, #0000 calc(var(--k) - 1px), #000 var(--k)), radial-gradient(circle at 73% 1.5cqw, #0000 calc(var(--k) * .92 - 1px), #000 calc(var(--k) * .92)), radial-gradient(circle at 101% 38cqw, #0000 calc(var(--k) * .95 - 1px), #000 calc(var(--k) * .95));
   -webkit-mask-composite: source-in; mask-composite: intersect; }
-.ghiaccio { --k: calc(var(--m) - 3.2cqw); background: #fff; background: color-mix(in srgb, var(--c) 40%, #fff); }
-.strati { --k: var(--m); display: flex; flex-direction: column; }
+.forma { position: absolute; inset: 0; border-radius: 44cqw 44cqw 9cqw 9cqw; overflow: hidden; display: flex; flex-direction: column; }
+.ghiaccio { --k: calc(var(--m) - 3.2cqw); } .ghiaccio .forma { background: #fff; background: color-mix(in srgb, var(--c) 40%, #fff); }
+.strati { --k: var(--m); }
 .strato { display: block; flex: var(--n) 0 0; min-height: 0; position: relative; background: var(--s); overflow: hidden; }
 .strato img { position: absolute; inset: 0; }
-.strati::before, .strati::after { content: ""; position: absolute; z-index: 1; top: 21cqw; bottom: 13cqw; width: 6cqw; border-radius: 9cqw; background: linear-gradient(90deg, #1a0a3a4d, #1a0a3a12 45%, #ffffff66); }
-.strati::before { left: 27%; } .strati::after { right: 27%; }
+.strati .forma::before, .strati .forma::after { content: ""; position: absolute; z-index: 1; top: 21cqw; bottom: 13cqw; width: 6cqw; border-radius: 9cqw; background: linear-gradient(90deg, #1a0a3a4d, #1a0a3a12 45%, #ffffff66); }
+.strati .forma::before { left: 27%; } .strati .forma::after { right: 27%; }
 .luce { position: absolute; inset: 0; z-index: 2; border-radius: inherit; box-shadow: inset 4cqw 3cqw 6cqw -2cqw #ffffffb8, inset -5cqw -2cqw 8cqw -3cqw #1a0a3a80; }
 .stecco { display: block; position: relative; z-index: -1; width: 27%; aspect-ratio: 1 / .92; margin: -2px auto 0; border-radius: 0 0 99px 99px; background: linear-gradient(90deg, #C98F49, #F3D2A0 30%, #E9BE82 66%, #B97B3A); box-shadow: inset 0 9px 7px -5px #6a3f14a6; }
 .scelta .corpo { --m: 15cqw; }
@@ -232,7 +232,7 @@ dialog .azioni { margin-top: 18px; } dialog .chiudi { position: absolute; right:
 ::view-transition-group(ghiacciolo) { animation-duration: .38s; } ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
 
 @media (max-width: 860px) {
-  .testa .largo { grid-template: "titolo" "anatomia" "comandi" / minmax(0, 1fr); } .anatomia { --w: clamp(140px, 41vw, 210px); justify-content: start; margin-top: 22px; } .importo { margin-top: 12px; gap: 10px 16px; } .cifra .prezzo { font-size: clamp(1.6rem, 7.4vw, 2.5rem); } .testa .voglio { padding-inline: 20px; }
+  .testa .largo { grid-template: "titolo" "anatomia" "comandi" / minmax(0, 1fr); } .anatomia { --w: clamp(140px, 41vw, 210px); justify-content: start; margin-top: 22px; } .importo { margin-top: 12px; gap: 10px 12px; } .cifra .prezzo { font-size: clamp(1.5rem, 7.3vw, 2.5rem); } .testa .voglio { padding-inline: 14px; min-width: 134px; }
   .perche { grid-template-columns: 1fr; }
   .giro { grid-template-columns: minmax(0, 1fr); } .mappa { position: static; max-width: 460px; }
 }
@@ -353,7 +353,7 @@ function img(f, sizes, alt, subito) {
 }
 function ghiacciolo(m, v, tutte, sizes) {
   const [c, d] = colori(m), lunghe = v.tappe.filter(t => t.notti > 1), T = tutte || !lunghe.length ? v.tappe : lunghe;
-  return `<span class="gh" style="--c:${esc(c)}"><span class="corpo"><span class="ghiaccio"></span><span class="strati">${T.map((t, i) => { const f = (luogo(m, t).foto || [])[0] || (T.length === 1 ? m.foto : null); return `<span class="strato" style="--n:${t.notti};--s:${esc(t.notti === 1 ? d : i % 2 ? c : d)}">${t.notti > 1 || !tutte ? img(f, sizes, false, true) : ""}</span>`; }).join("")}<i class="luce"></i></span></span><span class="stecco"></span></span>`;
+  return `<span class="gh" style="--c:${esc(c)}"><span class="corpo"><span class="morso ghiaccio"><span class="forma"></span></span><span class="morso strati"><span class="forma">${T.map((t, i) => { const f = (luogo(m, t).foto || [])[0] || (T.length === 1 ? m.foto : null); return `<span class="strato" style="--n:${t.notti};--s:${esc(t.notti === 1 ? d : i % 2 ? c : d)}">${t.notti > 1 || !tutte ? img(f, sizes, false, true) : ""}</span>`; }).join("")}<i class="luce"></i></span></span></span><span class="stecco"></span></span>`;
 }
 const prezzo = (m, v) => `<span class="prezzo" data-prezzo="${esc(m.id)}/${esc(v.id)}">${tondo(conto(m, v))}</span>`;
 const voglio = m => `<button type="button" class="voglio" data-scegli="${esc(m.id)}" aria-pressed="${stato.scelte.includes(m.id)}">${ico("ok")}<span>La voglio<span class="vh">: ${esc(m.nome)}</span></span></button>`;
