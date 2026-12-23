@@ -3,219 +3,329 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Estate 2027</title>
+<title>Estate 2027: dove andiamo?</title>
+<meta name="description" content="Cinque viaggi, le stesse due settimane d'agosto. Scegli i tuoi due e mandali nel gruppo.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0E5A73">
-<meta property="og:title" content="Estate 2027: dove andiamo?">
-<meta property="og:description" content="Cinque mete sullo stesso calendario, con tappe, case, voli e conto a testa.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230E5A73'/%3E%3Cpath d='M5 8h22v5H5z' fill='%23FFD447'/%3E%3Cpath d='M5 13h22v6H5z' fill='%2386BCF2'/%3E%3Cpath d='M5 19h22v5H5z' fill='%23FF9F8A'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#FFE04A">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dove andiamo ad agosto?">
+<meta property="og:description" content="Cinque viaggi, le stesse due settimane. Scegli i tuoi due e mandali nel gruppo.">
+<meta property="og:image" content="https://davidcelli95-code.github.io/estate-2027/anteprima.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="672">
+<meta property="og:image:alt" content="Cinque ghiaccioli fatti con le foto di Brasile, Costa Rica, Azzorre, Sri Lanka e Namibia">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M13 24h6v5a3 3 0 0 1-6 0z' fill='%23D9A55F'/%3E%3Cpath d='M7 11a9 9 0 0 1 18 0v2H7z' fill='%23FF6B74'/%3E%3Cpath d='M7 13h18v6H7z' fill='%23FFD21F'/%3E%3Cpath d='M7 19h18v4a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z' fill='%2345C1A0'/%3E%3C/svg%3E">
+<link rel="preload" href="font/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://thumb.wikimedia.org">
 <style>
-@font-face { font-family: Bricolage; src: url(font/bricolage.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
-@font-face { font-family: Atkinson; src: url(font/atkinson.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
-@font-face { font-family: Atkinson; src: url(font/atkinson-ext.woff2) format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0; }
-:root { --mare: #0E5A73; --inch: #0C2B38; --tenue: #48626D; --acqua: #E3F1F5; --riga: #C4DAE1; --bianco: #fff; --sole: #FFD447;
-  --tit: Bricolage, "Trebuchet MS", sans-serif; --testo: Atkinson, Verdana, sans-serif; }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bianco); color: var(--inch); font: 400 17px/1.5 var(--testo); }
-h1, h2, h3, h4 { font-family: var(--tit); line-height: 1.1; margin: 0; text-wrap: balance; }
-p { margin: 0; }
-a { color: var(--mare); text-underline-offset: 3px; }
-button { font: inherit; color: inherit; cursor: pointer; }
-:focus-visible { outline: 3px solid var(--sole); outline-offset: 2px; box-shadow: 0 0 0 5px var(--inch); }
-.largo { max-width: 1140px; margin: 0 auto; padding-inline: 24px; }
+@font-face { font-family: Caprasimo; src: url(font/caprasimo.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Figtree; src: url(font/figtree.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: Figtree; src: url(font/figtree-ext.woff2) format("woff2"); font-weight: 300 900; font-display: swap; unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0; }
+@property --m { syntax: "<length>"; inherits: true; initial-value: 0px; }
 
-/* Testata e tabellone: un solo blocco color mare */
-.testa { background: var(--mare); color: #fff; padding-block: 44px 40px; }
-.testa :focus-visible { box-shadow: 0 0 0 5px var(--inch); }
-h1 { font-size: clamp(2.5rem, 7vw, 4.75rem); font-weight: 750; letter-spacing: -.035em; max-width: 13ch; }
-.intro { margin-top: 16px; max-width: 58ch; font-size: 1.1rem; }
-.scelte { display: flex; flex-wrap: wrap; gap: 14px 32px; margin: 32px 0 20px; }
-.scelta { border: 0; padding: 0; margin: 0; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.scelta legend { float: left; padding: 0; }
-.gruppo { display: inline-flex; border: 2px solid currentColor; border-radius: 6px; overflow: hidden; }
-.gruppo button { border: 0; background: none; padding: 7px 14px; min-height: 40px; }
-.gruppo button + button { border-left: 2px solid currentColor; }
-.gruppo button[aria-pressed=true] { background: #fff; color: var(--inch); font-weight: 700; }
-.gruppo button:focus-visible { outline-offset: -5px; box-shadow: none; }
-
-.giorni, .riga { display: grid; grid-template-columns: 150px minmax(0, 1fr) 142px; column-gap: 18px; align-items: center; }
-.giorni ol, .telo { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
-.giorni { font-size: .82rem; padding-bottom: 6px; }
-.giorni li { padding-left: 3px; border-left: 1px solid #ffffff55; line-height: 1.2; font-family: var(--tit); }
-.giorni li.festa { font-weight: 700; }
-.giorni > :last-child { text-align: right; }
-.riga { color: #fff; text-decoration: none; padding-block: 7px; border-top: 1px solid #ffffff38; }
-.riga .chi { font-family: var(--tit); font-weight: 650; font-size: 1.16rem; line-height: 1.15; }
-.riga .chi small { display: block; font: 400 .88rem var(--testo); }
-.riga .quanto { text-align: right; font: 650 1.12rem/1.2 var(--tit); font-variant-numeric: tabular-nums; }
-.telo { min-height: 50px; background: repeating-linear-gradient(90deg, #ffffff1f 0 1px, transparent 1px calc(100% / var(--n))); }
-.telo span { grid-row: 1; background: var(--c); color: var(--inch); padding: 0 6px; display: flex; align-items: center; font-size: .9rem; font-weight: 650; line-height: 1.1; overflow: hidden; }
-.telo span.uno { font-size: .74rem; padding: 0 2px 0 4px; }
-.telo span b { font-weight: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.riga:hover .chi { text-decoration: underline; text-underline-offset: 4px; }
-.riga[aria-current=true] { background: #ffffff1f; box-shadow: -12px 0 0 #ffffff1f, 12px 0 0 #ffffff1f; }
-.riga[aria-current=true] .telo { outline: 3px solid #fff; }
-.nota-board { margin-top: 16px; font-size: .95rem; max-width: 72ch; }
-
-/* Dettaglio meta */
-.meta { padding-block: 48px 0; }
-.apertura { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 36px; align-items: start; }
-.foto { margin: 0; }
-.foto img { width: 100%; aspect-ratio: 3/2; object-fit: cover; display: block; background: var(--acqua); }
-figcaption { font-size: .8rem; color: var(--tenue); margin-top: 5px; }
-.meta h2 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 750; letter-spacing: -.03em; }
-.frase { font-size: 1.25rem; line-height: 1.35; margin-top: 12px; max-width: 34ch; }
-.dati { margin: 20px 0 0; }
-.dati div { padding-block: 9px; border-top: 1px solid var(--riga); display: grid; grid-template-columns: 88px 1fr; gap: 12px; }
-.dati dt { color: var(--tenue); } .dati dd { margin: 0; }
-.piccole { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
-.piccole .foto img { aspect-ratio: 4/3; } .piccole.sola { grid-template-columns: 1fr; } .piccole.sola .foto img { aspect-ratio: 21/9; }
-.proecontro { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 36px; }
-.proecontro h3 { font-size: 1.25rem; margin-bottom: 8px; }
-.proecontro ul, .elenco { margin: 0; padding-left: 1.15em; } .proecontro li, .elenco li { margin-block: 5px; }
-.barra { position: sticky; top: 0; z-index: 5; background: #fff; border-block: 2px solid var(--inch); margin-top: 40px; }
-.barra .largo { display: flex; gap: 4px 22px; align-items: center; overflow-x: auto; scrollbar-width: none; }
-.barra button { border: 0; background: none; padding: 12px 0; white-space: nowrap; min-height: 46px; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 5px; }
-.barra button:hover { text-decoration-color: currentColor; }
-.barra .totale { margin-left: auto; font: 650 1.1rem var(--tit); white-space: nowrap; font-variant-numeric: tabular-nums; padding-left: 12px; }
-.parte { padding-top: 52px; scroll-margin-top: 40px; }
-.parte > h3 { font-size: 1.9rem; font-weight: 700; letter-spacing: -.02em; margin-bottom: 6px; }
-.parte > p { max-width: 68ch; }
-.versioni { margin-top: 18px; color: var(--inch); }
-.versioni button[aria-pressed=true] { background: var(--inch); color: #fff; }
-
-.tappe { list-style: none; margin: 24px 0 0; padding: 0; }
-.tappa { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 28px; }
-.quando { background: var(--c); padding: 16px 14px; line-height: 1.25; }
-.quando strong { font: 650 1.12rem/1.2 var(--tit); display: block; }
-.cosa { padding: 14px 0 34px; border-top: 1px solid var(--riga); }
-.cosa h4 { font-size: 1.45rem; font-weight: 650; }
-.cosa > p { margin-top: 4px; max-width: 66ch; }
-.cosa .avviso { margin-top: 12px; }
-.avviso { background: var(--acqua); padding: 10px 14px; border-left: 5px solid var(--mare); max-width: 72ch; }
-.case { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
-.casa { color: inherit; text-decoration: none; border: 2px solid var(--riga); display: flex; flex-direction: column; background: #fff; }
-.casa:hover .nome { text-decoration: underline; }
-.casa.nelconto { border-color: var(--inch); }
-.casa img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; background: var(--acqua); }
-.casa div { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 3px; flex: 1; font-size: .95rem; line-height: 1.35; }
-.casa .fascia { color: var(--tenue); display: flex; justify-content: space-between; gap: 8px; }
-.casa.nelconto .fascia b { color: #fff; background: var(--inch); padding: 0 7px; font-weight: 600; }
-.casa .nome { font-weight: 700; font-size: 1.04rem; }
-.casa .prezzo { margin-top: auto; padding-top: 6px; } .casa .prezzo b { font: 650 1.2rem var(--tit); }
-.altri { margin-top: 12px; }
-
-.scorri { overflow-x: auto; margin-top: 18px; }
-table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
-th, td { text-align: left; vertical-align: top; padding: 11px 16px 11px 0; border-top: 1px solid var(--riga); }
-thead th { border-top: 0; color: var(--tenue); font-weight: 400; padding-block: 0 8px; }
-.num { text-align: right; white-space: nowrap; padding-right: 0; font-family: var(--tit); font-size: 1.06rem; }
-tr.mio td { font-weight: 700; } tr.mio td:first-child { box-shadow: inset 5px 0 0 var(--mare); padding-left: 14px; }
-tr td small { display: block; font-weight: 400; color: var(--tenue); font-size: .92rem; }
-.conto { max-width: 680px; }
-.conto tfoot td { border-top: 3px solid var(--inch); font: 700 1.35rem var(--tit); padding-top: 14px; }
-.sapere { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px 32px; margin-top: 18px; }
-.sapere h4 { font-size: 1.12rem; margin-bottom: 4px; }
-
-/* Proposte e scadenze */
-.proposte { background: var(--acqua); margin-top: 72px; padding-block: 52px; }
-.proposte h2, .scadenze h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 750; letter-spacing: -.025em; }
-.proposte .largo > p { margin-top: 10px; max-width: 64ch; }
-.azioni { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-top: 20px; }
-.bottone { background: var(--sole); color: var(--inch); font-weight: 700; text-decoration: none; padding: 12px 20px; border-radius: 6px; border: 2px solid var(--inch); }
-.bottone:hover { background: #fff; }
-.lista { list-style: none; margin: 28px 0 0; padding: 0; }
-.lista li { background: #fff; padding: 16px 18px; margin-bottom: 10px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 18px; }
-.lista h3 { font-size: 1.15rem; } .lista p { grid-column: 1; overflow-wrap: anywhere; } .lista .chi { color: var(--tenue); font-size: .95rem; }
-.lista .voti { grid-column: 2; grid-row: 1; white-space: nowrap; }
-.vuoto { margin-top: 26px; padding: 18px; border: 2px dashed var(--mare); max-width: 64ch; }
-.scadenze { padding-block: 52px 64px; }
-.scadenze ol { list-style: none; padding: 0; margin: 20px 0 0; max-width: 720px; }
-.scadenze li { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding-block: 11px; border-top: 1px solid var(--riga); }
-.scadenze li.prossima { font-weight: 700; } .scadenze li.passata { color: var(--tenue); text-decoration: line-through; }
-footer { border-top: 1px solid var(--riga); padding-block: 22px 40px; color: var(--tenue); font-size: .92rem; }
-.errore { background: #FFE3DB; border-left: 6px solid #B3321B; padding: 14px 18px; margin: 20px 0; }
-
-@media (max-width: 860px) {
-  body { font-size: 16px; }
-  .largo { padding-inline: 16px; }
-  .testa { padding-block: 30px 28px; }
-  .giorni { grid-template-columns: 1fr; } .giorni > :first-child, .giorni > :last-child { display: none; }
-  .giorni li { font-size: .74rem; padding-left: 2px; } .giorni li i { display: none; }
-  .riga { grid-template-columns: 1fr auto; row-gap: 5px; padding-block: 11px; }
-  .riga .telo { grid-column: 1 / -1; grid-row: 2; min-height: 34px; } .riga .chi small { display: inline; margin-left: 6px; }
-  .riga[aria-current=true] { box-shadow: -8px 0 0 #ffffff1f, 8px 0 0 #ffffff1f; }
-  .telo span { font-size: .74rem; padding-inline: 3px; } .telo span.uno b { visibility: hidden; }
-  .apertura, .proecontro { grid-template-columns: 1fr; gap: 22px; }
-  .meta { padding-top: 24px; }
-  .tappa { grid-template-columns: 1fr; gap: 0; } .quando { padding: 8px 12px; display: flex; gap: 10px; align-items: baseline; } .cosa { border: 0; padding-bottom: 28px; }
-  .case { grid-template-columns: 1fr; gap: 10px; }
-  .casa { flex-direction: row; } .casa img { width: 116px; flex: none; aspect-ratio: auto; min-height: 100%; }
-  .voli thead { display: none; } .voli tr { display: grid; grid-template-columns: 1fr auto; padding-block: 12px; border-top: 1px solid var(--riga); } .voli td { border: 0; padding: 1px 0; } .voli td:nth-child(2), .voli td:nth-child(3), .voli td:nth-child(4) { grid-column: 1 / -1; } .voli .num { grid-column: 2; grid-row: 1; } .voli tr.mio td:first-child { padding-left: 10px; }
-  .scadenze li { grid-template-columns: 1fr; gap: 0; }
-  .barra .totale { display: none; }
+:root {
+  --mora: #2A1458; --tenue: #5B4883; --limone: #FFE04A; --anguria: #FF6B74; --brina: #F4F1FB; --riga: #DBD2EE; --viola: #6B48C8; --velo: #CDBFF1;
+  --tit: Caprasimo, "Cooper Black", Georgia, serif; --testo: Figtree, "Trebuchet MS", Verdana, sans-serif;
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-@media print { .barra, .scelte, .proposte { display: none; } .testa { background: #fff; color: #000; } .riga { color: #000; } }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 76px; }
+body { margin: 0; background: #fff; color: var(--mora); font: 400 1.0625rem/1.5 var(--testo); }
+body.vassoio { padding-bottom: 84px; }
+h1, h2, h3 { margin: 0; font-family: var(--tit); font-weight: 400; line-height: 1.02; text-wrap: balance; }
+h1:focus, h2:focus { outline: none; }
+h2 { font-size: clamp(2rem, 4.6vw, 3.1rem); }
+h4 { margin: 0; font-size: 1.0625rem; line-height: 1.3; }
+p, figure, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+button, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--mora); outline-offset: 3px; border-radius: 4px; }
+.largo { width: min(1180px, 100% - 48px); margin-inline: auto; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ico { width: 1.15em; height: 1.15em; flex: none; }
+.cifre, .prezzo { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Il ghiacciolo: ogni strato è una tappa, alto quanto le notti */
+.gh { display: block; container-type: inline-size; position: relative; isolation: isolate; }
+.corpo { display: block; position: relative; aspect-ratio: 1 / var(--alto, 1.7); --m: 0px; transition: --m .32s cubic-bezier(.3, 1.4, .6, 1); }
+.morso { position: absolute; inset: 0; /* tre cerchi: compaiono quando la meta è scelta */
+  -webkit-mask: radial-gradient(circle at 92% 17cqw, #0000 calc(var(--k) - 1px), #000 var(--k)), radial-gradient(circle at 73% 1.5cqw, #0000 calc(var(--k) * .92 - 1px), #000 calc(var(--k) * .92)), radial-gradient(circle at 101% 38cqw, #0000 calc(var(--k) * .95 - 1px), #000 calc(var(--k) * .95));
+  mask: radial-gradient(circle at 92% 17cqw, #0000 calc(var(--k) - 1px), #000 var(--k)), radial-gradient(circle at 73% 1.5cqw, #0000 calc(var(--k) * .92 - 1px), #000 calc(var(--k) * .92)), radial-gradient(circle at 101% 38cqw, #0000 calc(var(--k) * .95 - 1px), #000 calc(var(--k) * .95));
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
+.forma { position: absolute; inset: 0; border-radius: 44cqw 44cqw 9cqw 9cqw; overflow: hidden; display: flex; flex-direction: column; }
+.ghiaccio { --k: calc(var(--m) - 3.2cqw); } .ghiaccio .forma { background: #fff; background: color-mix(in srgb, var(--c) 40%, #fff); }
+.strati { --k: var(--m); }
+.strato { display: block; flex: var(--n) 0 0; min-height: 0; position: relative; background: var(--s); overflow: hidden; }
+.strato img { position: absolute; inset: 0; }
+.strati .forma::before, .strati .forma::after { content: ""; position: absolute; z-index: 1; top: 21cqw; bottom: 13cqw; width: 6cqw; border-radius: 9cqw; background: linear-gradient(90deg, #1a0a3a4d, #1a0a3a12 45%, #ffffff66); }
+.strati .forma::before { left: 27%; } .strati .forma::after { right: 27%; }
+.luce { position: absolute; inset: 0; z-index: 2; border-radius: inherit; box-shadow: inset 4cqw 3cqw 6cqw -2cqw #ffffffb8, inset -5cqw -2cqw 8cqw -3cqw #1a0a3a80; }
+.stecco { display: block; position: relative; z-index: -1; width: 27%; aspect-ratio: 1 / .92; margin: -2px auto 0; border-radius: 0 0 99px 99px; background: linear-gradient(90deg, #C98F49, #F3D2A0 30%, #E9BE82 66%, #B97B3A); box-shadow: inset 0 9px 7px -5px #6a3f14a6; }
+.scelta .corpo { --m: 15cqw; }
+
+/* Comandi */
+.voglio { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 18px; border: 2px solid var(--mora); border-radius: 99px; background: #fff0; font-weight: 700; line-height: 1; white-space: nowrap; }
+.voglio .ico { display: none; }
+@media (hover: hover) { .voglio:hover { background: #ffffff8c; } }
+.voglio[aria-pressed=true] { background: var(--anguria); } .voglio[aria-pressed=true] .ico { display: block; }
+.scelte { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+.gruppo { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-width: 0; }
+.gruppo legend { float: left; padding: 0; }
+.seg { display: inline-flex; border: 2px solid var(--mora); border-radius: 99px; overflow: hidden; background: #ffffff80; }
+.seg button { border: 0; background: none; min-height: 42px; padding: 0 16px; line-height: 1; white-space: nowrap; }
+@media (hover: hover) { .seg button:hover { background: #fff; } }
+.seg button[aria-pressed=true] { background: var(--mora); color: #fff; font-weight: 700; }
+.seg button:focus-visible { outline-offset: -6px; outline-color: var(--anguria); border-radius: 99px; }
+.pieno { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border: 2px solid var(--mora); border-radius: 99px; background: var(--mora); color: #fff; font-weight: 700; text-decoration: none; }
+.pieno:hover { background: #fff; color: var(--mora); }
+
+/* Prima pagina */
+.cartello { background: var(--limone); padding-block: 18px 34px; }
+.cima { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; min-height: 44px; align-items: center; }
+.cima b { font-weight: 700; } .cima nav { display: flex; gap: 22px; } .cima nav a { padding-block: 10px; }
+.cartello h1 { font-size: clamp(2.75rem, 7.5vw, 5.9rem); letter-spacing: -.015em; margin-top: 6px; }
+.intro { font-size: clamp(1.0625rem, 1.45vw, 1.2rem); margin-top: 12px; text-wrap: pretty; }
+.gusti { display: grid; grid-template-columns: repeat(var(--quanti), minmax(0, 1fr)); gap: 28px clamp(12px, 2.4vw, 30px); margin-top: clamp(18px, 2.2vw, 28px); }
+.gusto { container-type: inline-size; text-align: center; }
+.apri { display: block; text-decoration: none; }
+.apri .gh { transition: transform .22s; }
+@media (hover: hover) { .apri:hover .gh { transform: translateY(-8px) rotate(-1.5deg); } }
+.apri .nome { display: block; font: 400 clamp(1.05rem, 17cqw, 1.85rem)/1.05 var(--tit); margin-top: 10px; white-space: nowrap; }
+.apri .prezzo { display: block; font-weight: 750; font-size: clamp(.8rem, 12.6cqw, 1.12rem); margin-top: 3px; }
+.apri .notti { display: block; font-size: clamp(.8rem, 11.5cqw, 1rem); }
+.gusto .voglio { margin-top: 8px; padding-inline: clamp(8px, 11cqw, 20px); font-size: clamp(.86rem, 13cqw, 1rem); }
+.stampo { display: grid; place-items: center; align-content: center; gap: 4px; aspect-ratio: 1 / 1.7; border: 3px dashed var(--mora); border-radius: 44cqw 44cqw 9cqw 9cqw; text-decoration: none; padding: 8px; font-size: clamp(.86rem, 13cqw, 1.0625rem); line-height: 1.25; }
+.stampo .ico { width: 1.8em; height: 1.8em; } .stampo b { text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: hover) { .stampo:hover { background: #ffffff73; } }
+.cartello .scelte { margin-top: 28px; }
+.cartello .scelte > p { flex-basis: 100%; }
+
+/* Calendario: gli stessi ghiaccioli, sdraiati sui giorni */
+.parte { padding-block: clamp(52px, 7vw, 92px) 0; }
+.parte > .largo > h2 + p { margin-top: 10px; max-width: 62ch; }
+.cal { margin-top: 26px; }
+.giorni, .rigo { display: grid; grid-template-columns: 158px minmax(0, 1fr) 138px; column-gap: 34px; align-items: center; }
+.giorni ol, .binario { display: grid; grid-template-columns: repeat(var(--g), minmax(0, 1fr)); }
+.giorni { padding-bottom: 6px; font-size: .86rem; line-height: 1.2; color: var(--tenue); }
+.giorni li { padding-left: 4px; border-left: 1px solid var(--riga); } .giorni li.festa { color: var(--mora); font-weight: 700; }
+.rigo { text-decoration: none; padding-block: 9px; border-top: 1px solid var(--riga); }
+.rigo .chi { font: 400 1.3rem/1.1 var(--tit); } .rigo .chi small { display: block; font: 400 .95rem/1.3 var(--testo); }
+.rigo .prezzo { font-weight: 750; text-align: right; }
+@media (hover: hover) { .rigo:hover { background: var(--brina); box-shadow: -14px 0 0 var(--brina), 14px 0 0 var(--brina); } }
+.rigo:hover .chi { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.rigo .nomi { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.steso { display: flex; position: relative; height: 46px; }
+.steso .stecco { position: absolute; left: calc(100% - 3px); top: 32%; width: 26px; height: 36%; aspect-ratio: auto; margin: 0; border-radius: 0 99px 99px 0; background: linear-gradient(#C98F49, #F3D2A0 35%, #E9BE82 66%, #B97B3A); box-shadow: inset 6px 0 5px -4px #6a3f14a6; }
+.pezzo { flex: none; width: calc(var(--n) / var(--t) * 100%); background: var(--s); display: flex; align-items: center; padding: 0 7px; font-size: .9rem; font-weight: 650; line-height: 1; } .pezzo.una { font-size: .71rem; letter-spacing: -.015em; padding: 0 2px 0 4px; }
+.pezzo b { font-weight: inherit; white-space: nowrap; overflow: hidden; } .pezzo.tagliato b { visibility: hidden; }
+.pezzo.primo { border-radius: 20px 0 0 20px; padding-left: 13px; } .pezzo.una.primo { padding-left: 6px; } .pezzo.ultimo { border-radius: 0 7px 7px 0; } .pezzo.primo.ultimo { border-radius: 20px 7px 7px 20px; }
+
+/* Tabella a confronto */
+.confronto { width: 100%; border-collapse: collapse; margin-top: 44px; table-layout: fixed; }
+.confronto th, .confronto td { text-align: left; vertical-align: top; padding: 13px 18px 13px 0; border-top: 1px solid var(--riga); line-height: 1.38; font-weight: 400; }
+.confronto thead th { border: 0; font: 400 1.3rem/1.1 var(--tit); padding-block: 0 10px; }
+.confronto tbody th { color: var(--tenue); width: 158px; } .confronto thead td { border: 0; width: 158px; }
+.confronto .cifre { font-weight: 700; }
+
+/* Pagina di una meta */
+.mete { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 2px solid var(--mora); }
+.mete .largo { display: flex; gap: 4px 20px; align-items: center; overflow-x: auto; scrollbar-width: none; }
+.mete a { display: inline-flex; align-items: center; gap: 6px; min-height: 50px; white-space: nowrap; text-decoration: none; }
+.mete a:hover { text-decoration: underline; }
+.mete a[aria-current] { font-weight: 750; box-shadow: inset 0 -5px 0 var(--mora); }
+.mete .indietro { font-weight: 700; padding-right: 16px; border-right: 1px solid var(--riga); position: sticky; left: 0; background: #fff; z-index: 1; }
+.mete a:focus-visible { outline-offset: -4px; }
+.testa { background: var(--c); padding-block: clamp(26px, 4vw, 52px) clamp(30px, 4vw, 48px); }
+.testa .largo { display: grid; grid-template: "titolo anatomia" auto "comandi anatomia" 1fr / minmax(0, 1.08fr) minmax(0, 1fr); gap: 0 56px; }
+.testa .titolo { grid-area: titolo; } .testa .comandi { grid-area: comandi; }
+.testa h1 { font-size: clamp(3.3rem, 9.4vw, 7.2rem); line-height: .92; letter-spacing: -.02em; }
+.frase { font-size: clamp(1.18rem, 1.9vw, 1.45rem); line-height: 1.35; max-width: 32ch; margin-top: 16px; }
+.importo { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; margin-top: 24px; } .cifra .prezzo { display: block; font-size: clamp(2rem, 4vw, 2.9rem); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; }
+.testa .scelte { margin-top: 24px; gap: 12px 26px; } .testa .voglio { min-height: 52px; padding-inline: 26px; font-size: 1.12rem; }
+.salti { display: flex; flex-wrap: wrap; gap: 2px 20px; margin-top: 18px; } .salti a { padding-block: 8px; }
+.anatomia { --w: clamp(150px, 17.5vw, 214px); grid-area: anatomia; display: grid; align-content: center; grid-template-columns: var(--w) minmax(0, 1fr); justify-content: center; }
+.anatomia .gh { --alto: 2.2; view-transition-name: ghiacciolo; }
+.etichette { height: calc(var(--w) * 2.2); display: flex; flex-direction: column; }
+.etichette li { flex: var(--n) 0 0; min-height: 0; border-top: 2px solid var(--mora); display: flex; } .etichette li:first-child { border-color: #0000; }
+.etichette a { flex: 1; display: flex; flex-wrap: wrap; align-content: center; align-items: baseline; gap: 0 10px; padding-left: 16px; text-decoration: none; line-height: 1.22; min-width: 0; }
+.etichette b { font-weight: 750; font-size: 1.12rem; } .etichette .una b { font-size: 1rem; font-weight: 600; } .etichette li:not(.una) small { flex-basis: 100%; }
+.etichette a:hover b { text-decoration: underline; }
+.larga { position: relative; } .larga img { height: min(60vh, 540px); min-height: 230px; }
+figcaption, .crediti { font-size: .86rem; color: var(--tenue); line-height: 1.4; } .larga figcaption { padding-top: 6px; }
+.perche { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 30px 44px; padding-top: clamp(40px, 5vw, 64px); }
+.perche h2 { font-size: 1.6rem; margin-bottom: 12px; }
+.perche li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; margin-top: 9px; } .perche li .ico { margin-top: .16em; stroke-width: 3; }
+.perche p + p { margin-top: 8px; }
+.avviso { background: var(--limone); border-radius: 4px 18px 18px 18px; padding: 12px 18px; max-width: 66ch; margin-top: 18px; }
+
+.giro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 56px; margin-top: 28px; align-items: start; }
+.mappa { position: sticky; top: 78px; } .mappa svg { display: block; width: 100%; height: auto; font: 650 15px var(--testo); }
+.mappa p { font-size: .92rem; color: var(--tenue); margin-top: 8px; }
+.punto circle, .punto rect { fill: #fff; stroke: var(--mora); stroke-width: 2.5; transition: fill .2s; } .punto text { fill: var(--mora); }
+.punto.attivo circle, .punto.attivo rect { fill: var(--anguria); }
+.punto .et { paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; } .punto .nu { font-size: 12.5px; font-weight: 800; }
+.tappa { padding-bottom: 40px; scroll-margin-top: 84px; } .tappa + .tappa { border-top: 2px solid var(--riga); padding-top: 34px; }
+.tappa .foto { margin-bottom: 16px; } .tappa .foto img { aspect-ratio: 5 / 2; height: auto; border-radius: 4px 28px 4px 4px; background: var(--s); }
+.tappa .foto figcaption { margin-top: 5px; }
+.quando { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.quando .nu { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; background: var(--mora); color: #fff; font-size: .9rem; font-weight: 800; line-height: 1; }
+.tappa h3 { font-size: clamp(1.6rem, 3vw, 2.05rem); margin: 8px 0 6px; }
+.tappa.una { display: grid; grid-template: auto auto 1fr auto / minmax(0, 1fr) 168px; column-gap: 22px; } .tappa.una > * { grid-column: 1; } .tappa.una .foto { grid-column: 2; grid-row: 1 / 4; margin: 0; } .tappa.una .foto img { aspect-ratio: 1; } .tappa.una .foto figcaption { display: none; } .tappa.una.piana { display: block; } .tappa.una h3 { font-size: 1.45rem; } .tappa.una .dormire { grid-column: 1 / -1; grid-row: 4; }
+.dormire { margin-top: 16px; } .dormire > p { margin-bottom: 8px; }
+.alloggio { display: grid; grid-template-columns: 148px minmax(0, 1fr) auto; gap: 2px 18px; align-items: center; text-decoration: none; background: var(--brina); border-radius: 4px 18px 18px 18px; overflow: hidden; padding-right: 18px; min-height: 76px; }
+.alloggio + .alloggio { margin-top: 10px; }
+.alloggio img { height: 100%; min-height: 112px; } .alloggio.senza { grid-template-columns: minmax(0, 1fr) auto; padding-left: 18px; }
+.alloggio .cosa { padding-block: 12px; line-height: 1.36; font-size: .98rem; } .alloggio .cosa b { display: block; font-size: 1.08rem; font-weight: 750; } .alloggio:hover .cosa b { text-decoration: underline; } .alloggio .cosa span { display: block; }
+.alloggio .costa { text-align: right; line-height: 1.3; } .alloggio .costa b { display: block; font-size: 1.3rem; font-weight: 800; }
+.tenue { color: var(--tenue); }
+details { margin-top: 10px; } summary { cursor: pointer; font-weight: 700; padding-block: 8px; list-style: none; display: inline-flex; align-items: center; gap: 6px; } summary::-webkit-details-marker { display: none; }
+summary .ico { transition: transform .2s; } details[open] summary .ico { transform: rotate(180deg); } details[open] summary { margin-bottom: 6px; }
+
+.tratta { display: grid; grid-template-columns: 88px 116px auto minmax(90px, 1fr) auto; gap: 4px 16px; align-items: center; padding-block: 15px; border-top: 1px solid var(--riga); }
+.tratta .ora { font-size: 1.5rem; font-weight: 800; line-height: 1.1; } .tratta .ora small { font-size: .86rem; font-weight: 600; display: block; }
+.tratta .rotta { display: flex; align-items: center; gap: 10px; color: var(--tenue); white-space: nowrap; } .tratta .rotta::before, .tratta .rotta::after { content: ""; flex: 1; height: 2px; background: var(--velo); }
+.volo { max-width: 860px; } .volo .capo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 24px; margin: 24px 0 14px; } .volo .capo strong { font-size: 1.12rem; } .volo .capo .prezzo b { font-size: 1.7rem; font-weight: 800; }
+.altri { margin-top: 34px; } .altri li { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 2px 16px; padding-block: 12px; border-top: 1px solid var(--riga); } .altri h3 { font: 700 1.0625rem/1.3 var(--testo); margin-bottom: 8px; } .altri span { display: block; }
+
+.spese { width: 100%; max-width: 860px; border-collapse: collapse; margin-top: 22px; }
+.spese th, .spese td { text-align: left; font-weight: 400; padding: 9px 0; vertical-align: middle; } .spese th { width: 40%; padding-right: 20px; line-height: 1.3; } .spese th small { display: block; font-size: .9rem; color: var(--tenue); }
+.spese td.cifre { text-align: right; width: 138px; font-weight: 700; }
+.barra { display: block; height: 18px; border-radius: 0 4px 4px 0; width: var(--a); background: linear-gradient(90deg, var(--viola) var(--p), var(--velo) var(--p)); }
+.spese tfoot th, .spese tfoot td { border-top: 3px solid var(--mora); font-weight: 800; font-size: 1.3rem; padding-top: 14px; }
+.chiave { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: .92rem; color: var(--tenue); margin-top: 8px; } .chiave i { display: inline-block; width: 22px; height: 11px; border-radius: 0 3px 3px 0; margin-right: 7px; }
+
+.sapere { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 26px 40px; margin-top: 24px; } .sapere h3 { font: 750 1.12rem/1.3 var(--testo); margin-bottom: 4px; } .sapere ul li { display: grid; grid-template-columns: 20px 1fr; gap: 8px; margin-top: 5px; } .sapere .ico { margin-top: .2em; }
+.prossima { display: block; background: var(--c); text-decoration: none; margin-top: clamp(56px, 7vw, 92px); overflow: hidden; } .prossima .largo { display: grid; grid-template-columns: minmax(0, 1fr) 190px; align-items: center; min-height: 190px; } .prossima b { display: block; font: 400 clamp(2.3rem, 6vw, 4rem)/1 var(--tit); margin-top: 4px; } .prossima:hover b { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.prossima .gh { width: 128px; justify-self: end; transform: rotate(-14deg) translate(-24px, 34px); }
+
+/* Idee, scadenze, piede */
+.idee { background: var(--brina); margin-top: clamp(56px, 7vw, 92px); padding-block: clamp(46px, 6vw, 76px); }
+.idee p { max-width: 62ch; } .idee h2 + p { margin-top: 10px; } .azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 20px; }
+.idee ul { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.idee li { background: #fff; border-radius: 4px 20px 20px 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; overflow-wrap: anywhere; } .idee li h3 { font: 750 1.15rem/1.25 var(--testo); } .idee li .piede { margin-top: auto; padding-top: 6px; display: flex; justify-content: space-between; gap: 12px; }
+.nulla { margin-top: 26px; font-weight: 600; }
+.scadenze ol { margin-top: 26px; max-width: 820px; }
+.scadenze li { display: grid; grid-template-columns: 172px minmax(0, 1fr) auto; gap: 4px 24px; align-items: center; padding-block: 9px; }
+.scadenze time { background: linear-gradient(#C98F49, #F3D2A0 18%, #EBC48B 70%, #C48A48); border-radius: 5px 99px 99px 5px; padding: 8px 20px 8px 14px; font-weight: 700; line-height: 1.2; }
+.scadenze .prossimo { font-weight: 700; } .scadenze .passata { color: var(--tenue); text-decoration: line-through; } .scadenze .passata time { opacity: .55; }
+.scadenze .manca { background: var(--limone); border-radius: 99px; padding: 4px 14px; white-space: nowrap; }
+footer { margin-top: clamp(56px, 7vw, 92px); border-top: 2px solid var(--mora); padding-block: 26px 44px; } footer p + p { margin-top: 6px; } main:has(.prossima) { display: flow-root; } #vista:has(.prossima) + footer { margin-top: 0; border: 0; }
+.errore { background: #fff; border: 3px solid #C2242F; border-radius: 4px 18px 18px 18px; padding: 14px 18px; margin-top: 18px; }
+
+/* Vassoio con le mete scelte */
+.barrabassa { position: fixed; inset: auto 0 0; z-index: 10; background: var(--mora); color: #fff; padding: 12px 0 max(12px, env(safe-area-inset-bottom)); }
+.barrabassa .largo { display: flex; align-items: center; justify-content: space-between; gap: 10px 20px; }
+.presi { display: flex; align-items: center; gap: 8px; min-width: 0; } .presi > span { margin-right: 4px; }
+.preso { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; border: 2px solid #ffffff70; border-radius: 99px; background: none; color: #fff; padding: 0 12px 0 16px; font-weight: 700; white-space: nowrap; } .preso:hover { border-color: #fff; }
+.barrabassa .pieno { background: var(--limone); color: var(--mora); border-color: var(--limone); white-space: nowrap; min-height: 46px; } .barrabassa .pieno:hover { background: #fff; border-color: #fff; }
+.barrabassa :focus-visible, dialog .pieno:focus-visible { outline-color: var(--anguria); }
+.barrabassa [role=status]:not(:empty) { padding-bottom: 10px; font-weight: 600; }
+dialog { border: 3px solid var(--mora); border-radius: 6px 30px 30px 30px; padding: 26px; width: min(520px, 100% - 28px); color: var(--mora); } dialog::backdrop { background: #2a1458b8; }
+dialog h2 { font-size: 1.9rem; } dialog label { display: block; font-weight: 700; margin-top: 16px; } dialog select { display: block; width: 100%; min-height: 46px; margin-top: 6px; border: 2px solid var(--mora); border-radius: 10px; background: #fff; padding: 0 10px; }
+dialog select, dialog textarea { font-weight: 400; }
+dialog textarea { display: block; width: 100%; height: 210px; margin-top: 6px; border: 2px solid var(--mora); border-radius: 10px; padding: 12px; line-height: 1.45; resize: vertical; }
+dialog .azioni { margin-top: 18px; } dialog .chiudi { position: absolute; right: 14px; top: 14px; border: 0; background: none; width: 44px; height: 44px; display: grid; place-items: center; }
+
+@media (prefers-reduced-motion: no-preference) { .barrabassa { animation: sali .26s ease-out; } }
+@keyframes sali { from { transform: translateY(100%); } }
+::view-transition-group(ghiacciolo) { animation-duration: .38s; } ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
+
+@media (max-width: 960px) { .giorni li span { display: none; } }
+@media (max-width: 860px) {
+  .testa .largo { grid-template: "titolo" "anatomia" "comandi" / minmax(0, 1fr); } .anatomia { --w: clamp(140px, 41vw, 210px); justify-content: start; margin-top: 22px; } .importo { margin-top: 12px; gap: 10px 12px; } .cifra .prezzo { font-size: clamp(1.5rem, 7.3vw, 2.5rem); } .testa .voglio { padding-inline: 14px; min-width: 134px; }
+  .perche { grid-template-columns: 1fr; }
+  .giro { grid-template-columns: minmax(0, 1fr); } .mappa { position: static; max-width: 460px; }
+}
+@media (max-width: 700px) {
+  .largo { width: calc(100% - 32px); }
+  body { font-size: 1rem; }
+  .gusti { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 12px; }
+  .cartello { padding-top: 8px; } .cartello h1 { margin-top: 4px; }
+  .cima nav { gap: 16px; }
+  .giorni { grid-template-columns: minmax(0, 1fr); } .giorni > :first-child, .giorni > :last-child { display: none; } .giorni ol, .binario { margin-right: 22px; } .giorni li { font-size: .8rem; padding-left: 3px; }
+  .rigo { grid-template-columns: minmax(0, 1fr) auto; row-gap: 7px; padding-block: 12px; } .rigo .binario { grid-column: 1 / -1; grid-row: 2; } .rigo .chi small { display: inline; margin-left: 8px; }
+  .steso { height: 38px; } .steso .stecco { width: 24px; } .pezzo b { display: none; } .pezzo.primo { border-radius: 17px 0 0 17px; } .rigo .nomi { position: static; width: auto; height: auto; clip-path: none; grid-column: 1 / -1; grid-row: 3; font-size: .9rem; line-height: 1.35; color: var(--tenue); }
+  .confronto tbody { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; } .confronto tr { grid-column: 1 / -1; } .confronto tr.corta { grid-column: auto; } .confronto tr.corta td { grid-template-columns: minmax(0, 1fr) auto; gap: 4px; }
+  .confronto, .confronto tr, .confronto th, .confronto td { display: block; } .confronto { margin-top: 34px; } .confronto thead { display: none; } .confronto tbody th { width: auto; color: var(--mora); font: 400 1.35rem/1.1 var(--tit); border: 0; padding: 26px 0 8px; } .confronto td { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; padding: 8px 0; } .confronto td::before { content: attr(data-m); color: var(--tenue); font-weight: 400; }
+  .etichette a { padding-left: 12px; } .etichette b { font-size: 1.05rem; } .etichette small { font-size: .9rem; } .etichette .una a { font-size: .9rem; } .etichette .una b { font-size: .95rem; }
+  .larga .largo { width: calc(100% - 32px); } .larga img { height: 62vw; }
+  .tappa .foto img { aspect-ratio: 2 / 1; } .tappa.una { grid-template-columns: minmax(0, 1fr) 104px; column-gap: 14px; }
+  .alloggio { grid-template-columns: 112px minmax(0, 1fr); gap: 0 14px; padding-right: 14px; } .alloggio img { grid-row: 1 / 3; } .alloggio .cosa { padding-bottom: 4px; } .alloggio .costa { text-align: left; padding-bottom: 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; } .alloggio .costa b { font-size: 1.15rem; }
+  .alloggio.senza { grid-template-columns: minmax(0, 1fr); padding-left: 16px; }
+  .tratta { grid-template-columns: auto minmax(56px, 1fr) auto; } .tratta .verso { grid-column: 1; } .tratta .giorno { grid-column: 2 / 4; } .tratta .ora { font-size: 1.35rem; }
+  .altri li { grid-template-columns: minmax(0, 1fr) auto; } .altri .da { grid-column: 1 / -1; color: var(--tenue); }
+  .spese tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; padding-block: 8px; } .spese th, .spese td { width: auto !important; padding: 0; } .spese .colonna { grid-column: 1 / -1; grid-row: 2; padding-top: 5px; } .spese tfoot .colonna { display: none; } .spese tfoot tr { border-top: 3px solid var(--mora); padding-top: 12px; } .spese tfoot th, .spese tfoot td { border: 0; padding: 0; }
+  .prossima .largo { grid-template-columns: minmax(0, 1fr) 120px; min-height: 150px; } .prossima .gh { width: 96px; transform: rotate(-12deg) translate(-8px, 26px); }
+  .scadenze li { grid-template-columns: 132px minmax(0, 1fr); } .scadenze time { padding-left: 10px; } .scadenze .manca { grid-column: 2; justify-self: start; }
+  .barrabassa .largo { gap: 8px; } .presi { gap: 6px; } .presi > span { display: none; } .preso { padding: 0 8px 0 12px; gap: 3px; } .barrabassa .pieno { padding-inline: 16px; } .barrabassa .lungo { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  dialog { padding: 20px 18px; }
+}
+@media (max-width: 380px) { .preso { font-size: .92rem; } .cima nav { gap: 12px; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; } .apri:hover .gh { transform: none; } }
+@media print { .barrabassa, .mete, .azioni, .voglio { display: none !important; } }
 </style>
 </head>
 <body>
-<header class="testa"><div class="largo">
-  <h1>Dove andiamo ad agosto?</h1>
-  <p class="intro" id="intro"></p>
-  <div class="scelte" id="scelte"></div>
-  <div id="errori"></div>
-  <nav id="board" aria-label="Mete sul calendario"></nav>
-  <p class="nota-board" id="notaBoard"></p>
-</div></header>
-<main>
-  <article id="meta"></article>
-  <section class="proposte" id="proposte"><div class="largo">
-    <h2 tabindex="-1">Proposte del gruppo</h2>
-    <p>Hai trovato una casa, un'attività o una meta migliore? Compila il modulo: compare qui da sola. Per votare, apri una proposta e metti 👍.</p>
-    <div class="azioni"><a class="bottone" id="nuova">Aggiungi una proposta</a><a id="guida">Come modificare la pagina</a></div>
-    <div id="lista" aria-live="polite"></div>
-  </div></section>
-  <section class="scadenze"><div class="largo"><h2>Quando decidere cosa</h2><ol id="scadenze"></ol></div></section>
-</main>
+<div id="vista"></div>
 <footer><div class="largo" id="piede"></div></footer>
+<aside class="barrabassa" id="barra" aria-label="Le mete che hai scelto" hidden><div class="largo" role="status" id="avviso"></div><div class="largo" id="presi"></div></aside>
+<dialog id="invio" aria-labelledby="titoloInvio">
+  <button class="chiudi" type="button" data-chiudi aria-label="Chiudi"></button>
+  <h2 id="titoloInvio">Il messaggio per il gruppo</h2>
+  <label>Quanto vuoi spendere al massimo?<select id="tetto"></select></label>
+  <label>Il testo, se vuoi cambialo<textarea id="testo" spellcheck="false"></textarea></label>
+  <div class="azioni"><a class="pieno" id="whatsapp" target="_blank" rel="noopener">Manda su WhatsApp</a><button class="voglio" type="button" id="copia">Copia il testo</button></div>
+</dialog>
 <noscript><p class="largo">Per vedere la pagina serve JavaScript.</p></noscript>
 
 <script>
 "use strict";
 // ---------- Repo: ricavato dall'indirizzo, così funziona anche su una copia ----------
+const SITO = "https://davidcelli95-code.github.io/estate-2027/";
 const REPO = (() => {
   const h = location.hostname.match(/^([\w-]+)\.github\.io$/);
   return h ? h[1] + "/" + (location.pathname.split("/")[1] || h[0]) : "davidcelli95-code/estate-2027";
 })();
-const GH = "https://github.com/" + REPO;
+const GH = "https://github.com/" + REPO, NUOVA = GH + "/issues/new?template=proposta.yml";
 
-// ---------- Dati: ogni file in dati/ chiama viaggio() o meta() ----------
+// ---------- Dati: ogni file in dati/ chiama viaggio(), meta() o mappa() ----------
 let V = { persone: 5, mete: [], scadenze: [] };
-const METE = new Map(), ERRORI = [];
+const METE = new Map(), MAPPE = new Map(), ERRORI = [];
 function viaggio(v) { V = Object.assign(V, v); }
+function mappa(id, g) { MAPPE.set(id, g); }
 function meta(m) { if (m && m.id && (m.versioni || []).length) METE.set(m.id, m); else ERRORI.push("dati/" + ((m && m.id) || "?") + ".js: mancano id o versioni"); }
 window.addEventListener("error", e => { if (/\/dati\//.test(e.filename || "")) ERRORI.push("dati/" + e.filename.split("/dati/")[1].split("?")[0] + ", riga " + e.lineno + ": " + e.message); });
-const carica = f => new Promise(ok => { const s = document.createElement("script"); s.src = "dati/" + f + ".js"; s.onload = ok; s.onerror = () => { ERRORI.push("dati/" + f + ".js non c'è"); ok(); }; document.head.append(s); });
+// il numero in fondo cambia ogni minuto: chi modifica un file vede subito la versione nuova
+const carica = f => new Promise(ok => { const s = document.createElement("script"); s.src = "dati/" + f + ".js?" + Math.floor(Date.now() / 6e4); s.onload = ok; s.onerror = () => { ERRORI.push("dati/" + f + ".js non c'è"); ok(); }; document.head.append(s); });
 
 // ---------- Aiuti ----------
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const url = u => /^https?:\/\//i.test(u || "") ? esc(u) : "#";
+const $ = id => document.getElementById(id), tutti = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "’" }[c]))
+  .replace(/(\d)–(?=\d)/g, "$1\u2060–\u2060").replace(/(\d) (?=(€|km|°C|USD|m²|m|ore|minuti|notti|notte|euro|reais|dollari)(?![a-zà-ù]))/g, "$1\u00a0"); // numeri e unità restano sulla stessa riga
+const url = u => /^https?:\/\//i.test(u || "") ? String(u).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "%3C", ">": "%3E", '"': "%22", "'": "%27" }[c])) : "#";
 const num = n => Math.round(n).toLocaleString("it-IT", { useGrouping: "always" });
 const G = 864e5, giorno = s => Date.parse(s + "T00:00:00Z"), iso = t => new Date(t).toISOString().slice(0, 10);
 const fmt = (t, o) => new Date(t).toLocaleDateString("it-IT", Object.assign({ timeZone: "UTC" }, o));
 const gm = t => fmt(t, { day: "numeric", month: "short" });
 const periodo = (dal, notti) => { const a = giorno(dal), b = a + notti * G; return fmt(a, { month: "short" }) === fmt(b, { month: "short" }) ? new Date(a).getUTCDate() + "–" + gm(b) : gm(a) + " – " + gm(b); };
 const nn = n => n + (n === 1 ? " notte" : " notti");
-const FASCE = ["economica", "media", "deluxe"], NOMI = { economica: "Economica", media: "Media", deluxe: "Deluxe" };
+const elenco = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " e " + a[a.length - 1];
+const FASCE = ["economica", "media", "deluxe"], NOMI = { economica: "Economica", media: "Media", deluxe: "Deluxe" }, CASE = { economica: "economiche", media: "medie", deluxe: "deluxe" };
+const FERMO = matchMedia("(prefers-reduced-motion: reduce)");
+const SEGNI = { ok: "M20 6 9 17l-5-5", no: "M18 6 6 18M6 6l12 12", via: "m12 19-7-7 7-7M19 12H5", piu: "M5 12h14M12 5v14", giu: "m6 9 6 6 6-6", fuori: "M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" };
+const ico = k => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${SEGNI[k]}"/></svg>`;
 
-// ---------- Scelte di chi guarda ----------
-const stato = { citta: "Roma", fascia: "media" };
-try { Object.assign(stato, JSON.parse(localStorage.getItem("estate2027") || "{}")); } catch (e) {}
+// ---------- Scelte di chi guarda, salvate solo sul suo dispositivo ----------
+const stato = { citta: "Roma", fascia: "media", scelte: [], tetto: "", versione: {} };
+try { const s = JSON.parse(localStorage.getItem("estate2027") || "{}"); for (const k in stato) if (typeof s[k] === typeof stato[k] && Array.isArray(s[k]) === Array.isArray(stato[k])) stato[k] = s[k]; } catch (e) {}
 const salva = () => { try { localStorage.setItem("estate2027", JSON.stringify(stato)); } catch (e) {} };
 if (!FASCE.includes(stato.fascia)) stato.fascia = "media";
+const versione = m => m.versioni.find(v => v.id === stato.versione[m.id]) || m.versioni[0];
 
 // ---------- Conti ----------
 function opzione(al, fascia) { // fascia scelta, altrimenti la più vicina
@@ -228,129 +338,296 @@ function conto(m, v) {
   if (f) righe.push({ voce: "Volo da " + f.da, da: f.prezzo, a: f.prezzo });
   let dormire = 0;
   for (const t of v.tappe) { const al = (m.alloggi || {})[t.alloggio], o = opzione(al, stato.fascia); if (o && al.nelConto !== false) dormire += o.prezzo / (al.notti || t.notti) * t.notti / V.persone; }
-  if (dormire) righe.push({ voce: "Dormire, fascia " + stato.fascia, da: dormire, a: dormire, nota: "Somma delle case segnate qui sopra" });
+  if (dormire) righe.push({ voce: "Dormire, case " + CASE[stato.fascia], da: dormire, a: dormire, nota: "La somma delle case del giro" });
   righe.push(...(v.spese || []));
   return { righe, da: righe.reduce((s, r) => s + r.da, 0), a: righe.reduce((s, r) => s + r.a, 0) };
 }
-const tondo = c => num(Math.round(c.da / 50) * 50) + "–" + num(Math.round(c.a / 50) * 50) + " €";
+const tondo = c => !c.a ? "da calcolare" : num(Math.round(c.da / 50) * 50) + "–" + num(Math.round(c.a / 50) * 50) + " €";
+// "dom 1 ago 07:35 → 15:20 +1 (12h45)": il +1 vuol dire che si atterra il giorno dopo
+const orari = s => { const x = /^(.*?)\s*(\d\d:\d\d)\s*→\s*(\d\d:\d\d)\s*(\+1)?\s*(?:\((.*)\))?$/.exec(s || ""); return x && { giorno: x[1], parte: x[2], arriva: x[3], dopo: !!x[4], durata: x[5] || "" }; };
 
-// ---------- Percorso nell'indirizzo: #brasile/13-notti ----------
-function dove() {
-  const [a, b] = decodeURIComponent(location.hash.slice(1)).split("/");
-  const m = METE.get(a) || METE.values().next().value; if (!m) return null;
-  return { m, v: m.versioni.find(x => x.id === b) || m.versioni[0], esplicito: METE.has(a) };
+// ---------- Luoghi, foto, ghiaccioli ----------
+const luogo = (m, t) => (m.luoghi || {})[t.luogo || t.dove] || {};
+const colori = m => m.colori && m.colori.length > 1 ? m.colori : ["#FFD447", "#93D6CB"];
+function img(f, sizes, alt, subito) {
+  if (!f || !f.src) return "";
+  const w = /\/(\d+)px-/.exec(f.src), a = n => url(f.src.replace(w[0], `/${n}px-`));
+  const set = w ? ` srcset="${[330, 500, 960, 1280].filter(n => n <= +w[1]).map(n => a(n) + " " + n + "w").join(", ")}" sizes="${sizes}"` : "";
+  return `<img src="${w && +w[1] > 500 ? a(500) : url(f.src)}"${set} alt="${esc(alt ? f.alt : "")}"${f.fuoco ? ` style="object-position:${esc(f.fuoco)}"` : ""}${subito ? "" : ' loading="lazy"'} decoding="async" referrerpolicy="no-referrer">`;
 }
+function ghiacciolo(m, v, tutte, sizes) {
+  const [c, d] = colori(m), lunghe = v.tappe.filter(t => t.notti > 1), T = tutte || !lunghe.length ? v.tappe : lunghe;
+  return `<span class="gh" style="--c:${esc(c)}"><span class="corpo"><span class="morso ghiaccio"><span class="forma"></span></span><span class="morso strati"><span class="forma">${T.map((t, i) => { const f = (luogo(m, t).foto || [])[0] || (T.length === 1 ? m.foto : null); return `<span class="strato" style="--n:${t.notti};--s:${esc(t.notti === 1 ? d : i % 2 ? c : d)}">${t.notti > 1 || !tutte ? img(f, sizes, false, true) : ""}</span>`; }).join("")}<i class="luce"></i></span></span></span><span class="stecco"></span></span>`;
+}
+const prezzo = (m, v) => `<span class="prezzo" data-prezzo="${esc(m.id)}/${esc(v.id)}">${tondo(conto(m, v))}</span>`;
+const voglio = m => `<button type="button" class="voglio" data-scegli="${esc(m.id)}" aria-pressed="${stato.scelte.includes(m.id)}">${ico("ok")}<span>La voglio<span class="vh">: ${esc(m.nome)}</span></span></button>`;
+const seg = (nome, chiave, voci) => `<fieldset class="gruppo"><legend>${nome}</legend><div class="seg">${voci.map(([k, t]) => `<button type="button" data-k="${chiave}" data-v="${k}" aria-pressed="${stato[chiave] === k}">${t}</button>`).join("")}</div></fieldset>`;
+const comandi = () => seg("Si parte da", "citta", [["Roma", "Roma"], ["Milano", "Milano"]]) + seg("Case", "fascia", FASCE.map(f => [f, CASE[f]]));
 
-function gruppo(nome, voci, chiave) {
-  return `<fieldset class="scelta"><legend>${nome}</legend><div class="gruppo">${voci.map(([k, t]) => `<button type="button" data-k="${chiave}" data-v="${k}" aria-pressed="${stato[chiave] === k}">${t}</button>`).join("")}</div></fieldset>`;
+// ---------- Prima pagina ----------
+function primaPagina() {
+  const M = [...METE.values()], s = (V.scadenze || []).find(x => giorno(x.entro) + G > Date.now());
+  const quanti = ["Nessun viaggio", "Un viaggio", "Due viaggi", "Tre viaggi", "Quattro viaggi", "Cinque viaggi", "Sei viaggi", "Sette viaggi", "Otto viaggi"][M.length] || M.length + " viaggi";
+  return `<header class="cartello"><div class="largo">
+    <div class="cima"><b>Estate 2027</b><nav aria-label="In questa pagina"><a href="#confronto">Confronto</a><a href="#idee">Idee</a><a href="#scadenze">Scadenze</a></nav></div>
+    <h1 id="titolo" tabindex="-1">Dove andiamo ad agosto?</h1>
+    <p class="intro">${quanti}, le stesse due settimane. Tocca un ghiacciolo per vedere il giro, poi scegli i tuoi due e mandali nel gruppo${s ? ` entro il ${fmt(giorno(s.entro), { day: "numeric", month: "long" })}` : ""}.</p>
+    ${errori()}
+    <ul class="gusti" style="--quanti:${Math.min(M.length + 1, 7)}">${M.map(m => { const v = versione(m); return `<li class="gusto${stato.scelte.includes(m.id) ? " scelta" : ""}" data-gusto="${esc(m.id)}"><a class="apri" href="#${esc(m.id)}/${esc(v.id)}">${ghiacciolo(m, v, false, "(max-width: 700px) 32vw, 180px")}<span class="nome">${esc(m.nome)}</span>${prezzo(m, v)}<span class="notti">${esc(v.nome)}</span></a>${voglio(m)}</li>`; }).join("")}
+      <li class="gusto"><a class="stampo" href="${NUOVA}" target="_blank" rel="noopener">${ico("piu")}<span>Ne manca una?</span><b>Proponila</b></a></li></ul>
+    <div class="scelte"><p><strong>Prezzi a testa, tutto compreso:</strong> volo, case, spostamenti, cibo, attività e assicurazione.</p>${comandi()}</div>
+  </div></header>
+  <main>
+    <section class="parte" id="confronto"><div class="largo"><h2 tabindex="-1">A confronto</h2><p>Ogni strato è una tappa, lungo quanto le notti.</p>${calendario(M)}<div id="tabella">${tabella(M)}</div></div></section>
+    ${sezioneIdee()}
+    <section class="parte scadenze" id="scadenze"><div class="largo"><h2 tabindex="-1">Cosa decidere, e quando</h2><ol>${scadenze()}</ol></div></section>
+  </main>`;
 }
-function disegnaTesta() {
-  const s = (V.scadenze || [])[0];
-  $("intro").textContent = `${V.persone} persone, ${METE.size} mete sullo stesso calendario.` + (s ? ` Si sceglie entro il ${fmt(giorno(s.entro), { day: "numeric", month: "long" })}.` : "") + " Tocca una riga per vedere tappe, case e voli.";
-  $("scelte").innerHTML = gruppo("Partenza da", [["Roma", "Roma"], ["Milano", "Milano"]], "citta") + gruppo("Case di fascia", [["economica", "Economica"], ["media", "Media"], ["deluxe", "Deluxe"]], "fascia");
-  $("errori").innerHTML = ERRORI.length ? `<div class="errore" style="color:var(--inch)"><strong>Un file dei dati ha un errore, il resto funziona.</strong><br>${ERRORI.map(esc).join("<br>")}<br>Di solito manca una virgola o una virgoletta poco prima di quella riga.</div>` : "";
-  const q = dove(); if (!q) return;
-  const tt = [...METE.values()].flatMap(m => m.versioni.flatMap(v => v.tappe));
+const errori = () => ERRORI.length ? `<div class="errore"><strong>C’è un errore nei file dei dati, il resto funziona.</strong><br>${ERRORI.map(esc).join("<br>")}<br>Di solito manca una virgola o una virgoletta poco prima di quella riga.</div>` : "";
+
+function calendario(M) {
+  const tt = M.flatMap(m => m.versioni.flatMap(v => v.tappe)); if (!tt.length) return "";
   const ini = Math.min(...tt.map(t => giorno(t.dal))), fin = Math.max(...tt.map(t => giorno(t.dal) + t.notti * G)), n = Math.round((fin - ini) / G);
-  const gg = Array.from({ length: n }, (_, i) => { const t = ini + i * G, w = new Date(t).getUTCDay(); return `<li${w % 6 ? "" : ' class="festa"'}>${new Date(t).getUTCDate()}<i style="font-style:normal"><br>${fmt(t, { weekday: "short" })}</i></li>`; }).join("");
-  $("board").style.setProperty("--n", n);
-  $("board").innerHTML = `<div class="giorni" aria-hidden="true"><span></span><ol>${gg}</ol><span>A testa,<br>tutto compreso</span></div>` +
-    [...METE.values()].flatMap(m => m.versioni.map(v => {
-      const c = m.colori || ["#BFE3C0", "#F4E3A1"], tot = v.tappe.reduce((s, t) => s + t.notti, 0);
-      const s = v.tappe.map((t, i) => `<span class="${t.notti === 1 ? "uno" : ""}" title="${esc(t.dove)}, ${nn(t.notti)}" style="--c:${esc(c[i % c.length])};grid-column:${Math.round((giorno(t.dal) - ini) / G) + 1}/span ${t.notti}"><b>${esc(t.breve || t.dove)}</b></span>`).join("");
-      return `<a class="riga" href="#${m.id}/${v.id}" aria-current="${q.m === m && q.v === v}"><span class="chi">${esc(m.nome)}<small>${nn(tot)}</small></span><span class="telo">${s}</span><span class="quanto">${tondo(conto(m, v))}</span></a>`;
-    })).join("");
-  $("notaBoard").textContent = `Il conto comprende volo da ${stato.citta}, case di fascia ${stato.fascia}, spostamenti, cibo, attività e assicurazione. Prezzi visti il ${V.prezziVisti || "?"}, non bloccati.`;
+  const gg = Array.from({ length: n }, (_, i) => { const t = ini + i * G; return `<li${new Date(t).getUTCDay() % 6 ? "" : ' class="festa"'}>${new Date(t).getUTCDate()}<span><br>${fmt(t, { weekday: "short" })}</span></li>`; }).join("");
+  return `<div class="cal" style="--g:${n}"><div class="giorni" aria-hidden="true"><span></span><ol>${gg}</ol><span></span></div>${M.flatMap(m => m.versioni.map(v => {
+    const c = colori(m), a = Math.round((giorno(v.tappe[0].dal) - ini) / G), tot = v.tappe.reduce((s, t) => s + t.notti, 0);
+    return `<a class="rigo" href="#${esc(m.id)}/${esc(v.id)}"><span class="chi">${esc(m.nome)}<small>${esc(v.nome)}</small></span><span class="binario"><span class="steso" style="--t:${tot};grid-column:${a + 1}/span ${tot}">${v.tappe.map((t, i) => `<span class="pezzo${i ? "" : " primo"}${i === v.tappe.length - 1 ? " ultimo" : ""}${t.notti === 1 ? " una" : ""}" style="--n:${t.notti};--s:${esc(c[i % 2])}" title="${esc(t.dove)}, ${nn(t.notti)}" aria-hidden="true"><b>${esc(t.breve || t.dove)}</b></span>`).join("")}<i class="stecco"></i></span></span>${prezzo(m, v)}<span class="nomi">${esc(v.tappe.map(t => (t.breve || t.dove) + " " + t.notti).join(", "))}</span></a>`;
+  })).join("")}</div>`;
 }
-
-function foto(f) { return f && f.src ? `<figure class="foto"><img src="${url(f.src)}" alt="${esc(f.alt)}" loading="lazy" referrerpolicy="no-referrer"><figcaption>${esc(f.alt)}${f.credito ? ". Foto di " + esc(f.credito) : ""}</figcaption></figure>` : ""; }
-function casa(o, al, t) {
-  const out = iso(giorno(t.dal) + t.notti * G);
-  const l = o.link || `https://www.booking.com/hotel/${o.booking}.it.html?checkin=${t.dal}&checkout=${out}&group_adults=${V.persone}&no_rooms=${al.unita || 1}&group_children=0&selected_currency=EUR`;
-  const scelta = al.nelConto !== false && opzione(al, stato.fascia) === o;
-  return `<a class="casa${scelta ? " nelconto" : ""}" href="${url(l)}" target="_blank" rel="noopener">${o.foto ? `<img src="${url(o.foto)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}<div><span class="fascia">${NOMI[o.fascia] || ""}${scelta ? " <b>nel conto</b>" : ""}</span><span class="nome">${esc(o.nome)}</span>${o.testo ? `<span>${esc(o.testo)}</span>` : ""}${o.voto ? `<span>Voto ${esc(o.voto)}${o.recensioni ? ` su ${num(o.recensioni)} recensioni` : ""}</span>` : ""}<span class="prezzo"><b>${num(o.prezzo / V.persone)} €</b> a testa, ${num(o.prezzo)} € in tutto</span></div></a>`;
+function tabella(M) {
+  const righe = [["Volo di andata", m => { const f = voloScelto(versione(m)), o = f && orari(f.andata); return `<span class="cifre">${o ? esc(o.durata) : "?"}</span>`; }, true], ["Cambi di letto", m => `<span class="cifre">${versione(m).tappe.length - 1}</span>`, true]];
+  for (const k of new Set(M.flatMap(m => Object.keys(m.inBreve || {})))) righe.push([k, m => esc((m.inBreve || {})[k] || "Da scrivere")]);
+  return `<table class="confronto" role="table"><caption class="vh">Le mete a confronto, partendo da ${esc(stato.citta)}</caption><thead role="rowgroup"><tr role="row"><td role="cell"></td>${M.map(m => `<th scope="col" role="columnheader">${esc(m.nome)}</th>`).join("")}</tr></thead><tbody role="rowgroup">${righe.map(([k, f, corta]) => `<tr role="row"${corta ? ' class="corta"' : ""}><th scope="row" role="rowheader">${esc(k)}</th>${M.map(m => `<td role="cell" data-m="${esc(m.nome)}"><span>${f(m)}</span></td>`).join("")}</tr>`).join("")}</tbody></table>`;
 }
-function disegnaMeta() {
-  const q = dove(); if (!q) { $("meta").innerHTML = ""; return; }
-  const { m, v } = q, c = conto(m, v), col = m.colori || ["#BFE3C0", "#F4E3A1"], viste = new Set();
-  const tappe = v.tappe.map((t, i) => {
-    const al = (m.alloggi || {})[t.alloggio]; let case_ = "";
-    if (al && viste.has(t.alloggio)) case_ = `<p>Per dormire valgono le stesse case della sosta precedente.</p>`;
-    else if (al) {
-      viste.add(t.alloggio);
-      const diverso = al.dal !== t.dal || al.notti !== t.notti;
-      case_ = (al.nota ? `<p class="avviso">${esc(al.nota)}</p>` : "") + `<div class="case">${(al.opzioni || []).map(o => casa(o, al, t)).join("")}</div>` +
-        (al.altri ? `<p class="altri">Da prenotare direttamente: ${al.altri.map(x => `<a href="${url(x.link)}" target="_blank" rel="noopener">${esc(x.nome)}</a> (${esc(x.prezzo)})`).join(", ")}.</p>` : "") +
-        (diverso ? `<p class="altri">Prezzi visti per ${periodo(al.dal, al.notti)}: il link apre le date di questa tappa, vanno ricontrollati.</p>` : "");
-    }
-    return `<li class="tappa"><div class="quando" style="--c:${esc(col[i % col.length])}"><strong>${periodo(t.dal, t.notti)}</strong>${nn(t.notti)}</div><div class="cosa"><h4>${esc(t.dove)}</h4><p>${esc(t.testo)}</p>${case_}</div></li>`;
+function scadenze() {
+  const oggi = giorno(iso(Date.now())); let trovata = false;
+  return (V.scadenze || []).map(s => {
+    const g = Math.round((giorno(s.entro) - oggi) / G), p = g < 0, x = !p && !trovata; if (x) trovata = true;
+    return `<li class="${p ? "passata" : x ? "prossimo" : ""}"><time datetime="${esc(s.entro)}">${fmt(giorno(s.entro), { day: "numeric", month: "long" })}</time><span>${esc(s.cosa)}</span>${x ? `<span class="manca">${g === 0 ? "è oggi" : g === 1 ? "è domani" : "tra " + g + " giorni"}</span>` : ""}</li>`;
   }).join("");
-  const scelto = voloScelto(v), voli = (v.voli || []).slice().sort((a, b) => (b.da === stato.citta) - (a.da === stato.citta));
-  $("meta").innerHTML = `<div class="meta"><div class="largo">
-    <div class="apertura"><div>${foto(m.foto)}${(m.galleria || []).length ? `<div class="piccole${m.galleria.length === 1 ? " sola" : ""}">${m.galleria.map(foto).join("")}</div>` : ""}</div>
-      <div><h2 id="titoloMeta" tabindex="-1">${esc(m.nome)} ${m.bandiera || ""}</h2><p class="frase">${esc(m.frase)}</p>
-      <dl class="dati"><div><dt>A testa</dt><dd style="font:650 1.2rem var(--tit)">${tondo(c)}</dd></div>${m.clima ? `<div><dt>Tempo</dt><dd>${esc(m.clima)}</dd></div>` : ""}${m.fuso ? `<div><dt>Fuso</dt><dd>${esc(m.fuso)}</dd></div>` : ""}</dl></div></div>
-    <div class="proecontro"><section><h3>Perché sì</h3><ul>${(m.pro || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul></section><section><h3>Perché no</h3><ul>${(m.contro || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul></section></div>
-  </div></div>
-  <div class="barra"><div class="largo">${[["tappe", "Tappe e case"], ["voli", "Voli"], ["conto", "Conto"], ["sapere", "Da sapere"], ["proposte", "Proposte"]].map(([k, t]) => `<button type="button" data-vai="${k}">${t}</button>`).join("")}<span class="totale">${tondo(c)}</span></div></div>
-  <div class="largo">
-    <section class="parte" id="tappe"><h3>Tappe e case</h3><p>${esc(v.nota)} Le case sono per ${V.persone} persone.</p>
-      ${m.versioni.length > 1 ? `<div class="gruppo versioni" role="group" aria-label="Versione del viaggio">${m.versioni.map(x => `<button type="button" data-ver="${m.id}/${x.id}" aria-pressed="${x === v}">${esc(x.nome)}</button>`).join("")}</div>` : ""}
-      ${(v.avvisi || []).map(a => `<p class="avviso" style="margin-top:18px">${esc(a)}</p>`).join("")}
-      <ol class="tappe">${tappe}</ol></section>
-    <section class="parte" id="voli"><h3>Voli</h3><p>Prezzi a testa, andata e ritorno. Il volo usato nel conto è segnato a sinistra. Il bagaglio da stiva va verificato.</p>
-      <div class="scorri"><table class="voli"><thead><tr><th>Da</th><th>Volo</th><th>Andata</th><th>Ritorno</th><th class="num">Prezzo</th></tr></thead><tbody>${voli.map(f => `<tr class="${f === scelto ? "mio" : ""}"><td>${esc(f.da)}</td><td><a href="${url(f.link)}" target="_blank" rel="noopener">${esc(f.tratta)}</a>${f.nota ? `<small>${esc(f.nota)}</small>` : ""}</td><td>${esc(f.andata)}</td><td>${esc(f.ritorno)}</td><td class="num">${num(f.prezzo)} €</td></tr>`).join("")}
-      ${(v.voliInterni || []).map(f => `<tr><td>Interno</td><td><a href="${url(f.link)}" target="_blank" rel="noopener">${esc(f.tratta)}</a></td><td>${esc(f.quando)}</td><td></td><td class="num">${num(f.prezzo)} €</td></tr>`).join("")}</tbody></table></div></section>
-    <section class="parte" id="conto"><h3>Conto a testa</h3><p>Volo e case sono prezzi visti, il resto è una stima tra un minimo e un massimo.</p>
-      <table class="conto" style="margin-top:18px"><tbody>${c.righe.map(r => `<tr><td>${esc(r.voce)}${r.nota ? `<small>${esc(r.nota)}</small>` : ""}</td><td class="num">${Math.round(r.da) === Math.round(r.a) ? num(r.da) : num(r.da) + "–" + num(r.a)} €</td></tr>`).join("")}</tbody><tfoot><tr><td>Totale</td><td class="num">${tondo(c)}</td></tr></tfoot></table></section>
-    <section class="parte" id="sapere"><h3>Da sapere</h3><div class="sapere">${(m.daSapere || []).map(x => `<div><h4>${esc(x.titolo)}</h4><p>${esc(x.testo)}</p></div>`).join("")}${(m.documenti || []).length ? `<div><h4>Documenti</h4><ul class="elenco">${m.documenti.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}</div>
-      <p style="margin-top:28px"><a href="${GH}/edit/main/dati/${encodeURIComponent(m.id)}.js" target="_blank" rel="noopener">Modifica ${esc(m.nome)} su GitHub</a></p></section>
-  </div>`;
 }
 
-// ---------- Proposte: sono le issue aperte del repo ----------
+// ---------- Pagina di una meta ----------
+function paginaMeta(m, v) {
+  const [c, d] = colori(m), M = [...METE.values()], pross = M[(M.indexOf(m) + 1) % M.length], qui = "#" + m.id + "/" + v.id, sa = (m.daSapere || []).length + (m.documenti || []).length;
+  const foto = [m.foto, ...v.tappe.flatMap(t => luogo(m, t).foto || [])].filter((f, i, a) => f && f.credito && a.findIndex(x => x && x.src === f.src) === i);
+  return `<nav class="mete" aria-label="Mete"><div class="largo"><a class="indietro" href="#">${ico("via")}Tutte</a>${M.map(x => `<a href="#${esc(x.id)}/${esc(versione(x).id)}"${x === m ? ' aria-current="page"' : ""}>${esc(x.nome)}</a>`).join("")}</div></nav>
+  <main style="--c:${esc(c)}">
+    <header class="testa"><div class="largo">
+      <div class="titolo"><h1 id="titolo" tabindex="-1">${esc(m.nome)}</h1><p class="frase">${esc(m.frase)}</p>${errori()}</div>
+      <div class="comandi"><div class="importo"><p class="cifra">${prezzo(m, v)} a testa, tutto compreso</p>${voglio(m)}</div>
+        <div class="scelte">${m.versioni.length > 1 ? `<fieldset class="gruppo"><legend>Durata</legend><div class="seg">${m.versioni.map(x => `<button type="button" data-ver="${esc(m.id)}/${esc(x.id)}" aria-pressed="${x === v}">${esc(x.nome)}</button>`).join("")}</div></fieldset>` : ""}${comandi()}</div>
+        <p class="salti"><a href="${qui}/giro">Il giro</a><a href="${qui}/volo">Il volo</a><a href="${qui}/conto">Il conto</a>${sa ? `<a href="${qui}/sapere">Da sapere</a>` : ""}</p></div>
+      <div class="anatomia${stato.scelte.includes(m.id) ? " scelta" : ""}" data-gusto="${esc(m.id)}">${ghiacciolo(m, v, true, "(max-width: 860px) 44vw, 220px")}
+        <ol class="etichette">${v.tappe.map((t, i) => `<li class="${t.notti === 1 ? "una" : ""}" style="--n:${t.notti}"><a href="${qui}/tappa-${i + 1}"><b>${esc(t.dove)}</b><small>${t.notti === 1 ? nn(1) : nn(t.notti) + ", " + periodo(t.dal, t.notti)}</small></a></li>`).join("")}</ol></div>
+    </div></header>
+    ${m.foto ? `<figure class="larga">${img(m.foto, "100vw", true)}<figcaption class="largo">${esc(m.foto.alt)}</figcaption></figure>` : ""}
+    <div class="largo perche">
+      ${[["Perché sì", m.pro, "ok"], ["Perché no", m.contro, "no"]].map(([t, L, k]) => L && L.length ? `<section><h2>${t}</h2><ul>${L.map(x => `<li>${ico(k)}<span>${esc(x)}</span></li>`).join("")}</ul></section>` : "").join("")}
+      ${m.clima || m.fuso ? `<section><h2>Com’è ad agosto</h2>${m.clima ? `<p>${esc(m.clima)}</p>` : ""}${m.fuso ? `<p>Fuso orario: ${esc(m.fuso.charAt(0).toLowerCase() + m.fuso.slice(1))}.</p>` : ""}</section>` : ""}
+    </div>
+    <section class="parte" id="giro"><div class="largo"><h2 tabindex="-1">Il giro</h2><p>${esc(v.nota)} Le case sono per ${V.persone} persone.</p>
+      ${(v.avvisi || []).map(a => `<p class="avviso">${esc(a)}</p>`).join("")}
+      <div class="giro"><div class="mappa" id="mappa"></div><ol>${v.tappe.map((t, i) => tappa(m, v, t, i, d)).join("")}</ol></div></div></section>
+    <section class="parte" id="volo"><div class="largo"><h2 tabindex="-1">Il volo</h2><p>Prezzi a testa, andata e ritorno. Il bagaglio da stiva va verificato.</p><div class="volo" id="voli">${voli(v)}</div></div></section>
+    <section class="parte" id="conto"><div class="largo"><h2 tabindex="-1">Il conto</h2><p>Volo e case sono prezzi visti il ${esc(V.prezziVisti)}. Il resto è una stima, a testa, dal minimo al massimo.</p><div id="spese">${spese(m, v)}</div></div></section>
+    ${sa ? `<section class="parte" id="sapere"><div class="largo"><h2 tabindex="-1">Da sapere</h2><div class="sapere">${(m.daSapere || []).map(x => `<div><h3>${esc(x.titolo)}</h3><p>${esc(x.testo)}</p></div>`).join("")}${(m.documenti || []).length ? `<div><h3>Documenti</h3><ul>${m.documenti.map(x => `<li>${ico("ok")}<span>${esc(x)}</span></li>`).join("")}</ul></div>` : ""}</div></div></section>` : ""}
+    ${sezioneIdee(m)}
+    <div class="largo"><p style="padding-top:28px"><a href="${GH}/edit/main/dati/${encodeURIComponent(m.id)}.js" target="_blank" rel="noopener">Modifica ${esc(m.nome)} su GitHub</a></p><details><summary>Autori delle foto${ico("giu")}</summary><ul class="crediti">${foto.map(f => `<li>${esc(f.alt)}: ${esc(f.credito)}</li>`).join("")}<li>Case: Booking</li></ul></details></div>
+    ${pross !== m ? `<a class="prossima" href="#${esc(pross.id)}/${esc(versione(pross).id)}" style="--c:${esc(colori(pross)[0])}"><span class="largo"><span>La prossima<b>${esc(pross.nome)}</b></span>${ghiacciolo(pross, versione(pross), false, "130px")}</span></a>` : ""}
+  </main>`;
+}
+function tappa(m, v, t, i, d) {
+  const f = luogo(m, t).foto || [], ff = f[1] || f[0];
+  return `<li class="tappa${t.notti === 1 ? " una" : ""}${ff ? "" : " piana"}" id="tappa-${i + 1}" style="--s:${esc(d)}">${ff ? `<figure class="foto">${img(ff, t.notti === 1 ? "170px" : "(max-width: 860px) 100vw, 660px", true)}<figcaption>${esc(ff.alt)}</figcaption></figure>` : ""}
+    <p class="quando"><span class="nu">${i + 1}</span>${periodo(t.dal, t.notti)}, ${nn(t.notti)}</p><h3 tabindex="-1">${esc(t.dove)}</h3><p>${esc(t.testo)}</p><div class="dormire" data-i="${i}">${dormire(m, v, i)}</div></li>`;
+}
+function alloggio(o, al, t) {
+  const out = iso(giorno(t.dal) + t.notti * G), f = V.persone;
+  const l = o.link || `https://www.booking.com/hotel/${o.booking}.it.html?checkin=${t.dal}&checkout=${out}&group_adults=${f}&no_rooms=${al.unita || 1}&group_children=0&selected_currency=EUR`;
+  return `<a class="alloggio${o.foto ? "" : " senza"}" href="${url(l)}" target="_blank" rel="noopener">${o.foto ? `<img src="${url(o.foto)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}<span class="cosa"><b>${esc(o.nome)}</b>${o.testo ? `<span>${esc(o.testo)}</span>` : ""}<span class="tenue">${NOMI[o.fascia] || ""}${o.voto ? `, voto ${esc(o.voto)}${o.recensioni ? ` su ${num(o.recensioni)} recensioni` : ""}` : ""}</span></span><span class="costa cifre"><b>${num(o.prezzo / f)} €</b><span>a testa,</span> <span>${num(o.prezzo)} € in tutto</span></span></a>`;
+}
+function dormire(m, v, i) {
+  const t = v.tappe[i], al = (m.alloggi || {})[t.alloggio]; if (!al) return "";
+  if (v.tappe.slice(0, i).some(x => x.alloggio === t.alloggio)) return `<p class="tenue">Si dorme nella stessa casa della sosta di prima.</p>`;
+  const o = opzione(al, stato.fascia), altre = (al.opzioni || []).filter(x => x !== o || al.nelConto === false);
+  const diverso = al.dal !== t.dal || al.notti !== t.notti;
+  return (al.nota ? `<p>${esc(al.nota)}</p>` : "") +
+    (al.altri ? `<p>Da prenotare direttamente: ${al.altri.map(x => `<a href="${url(x.link)}" target="_blank" rel="noopener">${esc(x.nome)}</a> (${esc(x.prezzo)})`).join(", ")}.</p>` : "") +
+    (o && al.nelConto !== false ? alloggio(o, al, t) : "") +
+    (altre.length ? `<details><summary>${al.nelConto === false ? `${altre.length === 1 ? "L’opzione" : "Le " + altre.length + " opzioni"} su Booking` : altre.length === 1 ? "Un’altra casa" : `Altre ${altre.length} case`}${ico("giu")}</summary>${altre.map(x => alloggio(x, al, t)).join("")}</details>` : "") +
+    (diverso ? `<p class="tenue" style="margin-top:8px">Prezzi visti per ${periodo(al.dal, al.notti)}. Il link apre le date di questa tappa: vanno ricontrollati.</p>` : "");
+}
+function voli(v) {
+  const f = voloScelto(v); if (!f) return `<p class="nulla">Ancora nessun volo.</p>`;
+  const tratta = (verso, s) => { const o = orari(s); return o ? `<div class="tratta"><strong class="verso">${verso}</strong><span class="giorno">${esc(o.giorno)}</span><span class="ora cifre">${o.parte}</span><span class="rotta">${esc(o.durata)}</span><span class="ora cifre">${o.arriva}${o.dopo ? "<small>del giorno dopo</small>" : ""}</span></div>` : `<div class="tratta"><strong class="verso">${verso}</strong><span class="giorno" style="grid-column:2/-1">${esc(s)}</span></div>`; };
+  const breve = s => { const o = orari(s); return o ? `${esc(o.giorno)}, ${o.parte}–${o.arriva}${o.dopo ? " del giorno dopo" : ""}${o.durata ? ` (${esc(o.durata)})` : ""}` : esc(s); };
+  const altri = v.voli.filter(x => x !== f).sort((a, b) => (b.da === stato.citta) - (a.da === stato.citta));
+  return `<div class="capo"><strong>${esc(f.tratta)}</strong><span class="prezzo"><b>${num(f.prezzo)} €</b> da ${esc(f.da)}</span></div>${tratta("Andata", f.andata)}${tratta("Ritorno", f.ritorno)}<p style="margin-top:14px"><a class="pieno" href="${url(f.link)}" target="_blank" rel="noopener">Cerca su Skyscanner${ico("fuori")}</a></p>
+    ${(v.voliInterni || []).length ? `<div class="altri"><h3>Voli interni</h3><ul>${v.voliInterni.map(x => { const o = orari(x.quando); return `<li><span class="da">${o ? esc(o.giorno) : ""}</span><span><a href="${url(x.link)}" target="_blank" rel="noopener">${esc(x.tratta)}</a><span>${o ? `${o.parte}–${o.arriva}${o.dopo ? " del giorno dopo" : ""}` : esc(x.quando)}</span></span><b class="cifre">${num(x.prezzo)} €</b></li>`; }).join("")}</ul></div>` : ""}
+    ${altri.length ? `<details class="altri"><summary>${altri.length === 1 ? "Un altro volo" : `Altri ${altri.length} voli`} dall’Italia${ico("giu")}</summary><ul>${altri.map(x => `<li><span class="da">${esc(x.da)}</span><span><a href="${url(x.link)}" target="_blank" rel="noopener">${esc(x.tratta)}</a><span>Andata ${breve(x.andata)}</span><span>Ritorno ${breve(x.ritorno)}</span>${x.nota ? `<span class="tenue">${esc(x.nota)}</span>` : ""}</span><b class="cifre">${num(x.prezzo)} €</b></li>`).join("")}</ul></details>` : ""}`;
+}
+function spese(m, v) {
+  const c = conto(m, v), max = Math.max(...c.righe.map(r => r.a), 1);
+  return `<table class="spese"><tbody>${c.righe.map(r => `<tr><th scope="row">${esc(r.voce)}${r.nota ? `<small>${esc(r.nota)}</small>` : ""}</th><td class="colonna" aria-hidden="true"><span class="barra" style="--a:${(r.a / max * 100).toFixed(1)}%;--p:${(r.da / r.a * 100).toFixed(1)}%"></span></td><td class="cifre">${Math.round(r.da) === Math.round(r.a) ? num(r.da) : num(r.da) + "–" + num(r.a)} €</td></tr>`).join("")}</tbody><tfoot><tr><th scope="row">Totale a testa</th><td class="colonna"></td><td class="cifre">${tondo(c)}</td></tr></tfoot></table>
+    <p class="chiave" aria-hidden="true"><span><i style="background:var(--viola)"></i>minimo</span><span><i style="background:var(--velo)"></i>fino al massimo</span></p>`;
+}
+
+// ---------- Mappa del giro ----------
+const penna = document.createElement("canvas").getContext("2d");
+function disegnaMappa(m, v) {
+  const el = $("mappa"); if (!el) return;
+  const g = MAPPE.get(m.id), P = v.tappe.map((t, i) => ({ t, i, l: luogo(m, t) })).filter(p => isFinite(p.l.lat) && isFinite(p.l.lon));
+  if (!g || !P.length || !el.clientWidth) { el.hidden = !g || !P.length; return; }
+  const [o, s, e, n] = g.riquadro, k = Math.cos((s + n) / 2 * Math.PI / 180), W = el.clientWidth, sc = Math.min(W / ((e - o) * k), 500 / (n - s)), H = (n - s) * sc, dx = (W - (e - o) * k * sc) / 2;
+  const X = a => dx + (a - o) * k * sc, Y = a => (n - a) * sc, r1 = x => Math.round(x * 10) / 10;
+  const terra = g.terra.map(a => { let d = ""; for (let i = 0; i < a.length; i += 2) d += (i ? "L" : "M") + r1(X(a[i] / 1000)) + " " + r1(Y(a[i + 1] / 1000)); return d + "Z"; }).join("");
+  // luoghi vicini sullo schermo: un punto solo con i numeri di tutte le tappe
+  const N = [];
+  for (const p of P) { const x = X(p.l.lon), y = Y(p.l.lat); const no = p.t.breve || p.t.dove; let q = N.find(q => { const l = Math.hypot(q.x - x, q.y - y); return l < 23 || (l < 64 && q.nomi.includes(no)); }); if (!q) N.push(q = { x, y, tappe: [], nomi: [] }); q.tappe.push(p.i); if (!q.nomi.includes(no)) q.nomi.push(no); p.q = q; }
+  let vie = "", frecce = ""; const modi = new Set(), rotte = [];
+  P.forEach((p, i) => {
+    if (!i || P[i - 1].q === p.q) return;
+    const a = P[i - 1].q, b = p.q, L = Math.hypot(b.x - a.x, b.y - a.y), volo = p.t.arrivo === "volo", cu = volo ? .16 : 0, mx = (a.x + b.x) / 2 + (b.y - a.y) * cu, my = (a.y + b.y) / 2 - (b.x - a.x) * cu;
+    modi.add(volo ? "volo" : "terra"); for (let u = .04; u < 1; u += .04) rotte.push([(1 - u) ** 2 * a.x + 2 * u * (1 - u) * mx + u * u * b.x, (1 - u) ** 2 * a.y + 2 * u * (1 - u) * my + u * u * b.y]);
+    vie += `<path d="M${r1(a.x)} ${r1(a.y)}Q${r1(mx)} ${r1(my)} ${r1(b.x)} ${r1(b.y)}"${volo ? ' stroke-dasharray="2 8"' : ""}/>`;
+    if (L > 58) frecce += `<path transform="translate(${r1((a.x + b.x) / 4 + mx / 2)} ${r1((a.y + b.y) / 4 + my / 2)}) rotate(${r1(Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI)})" d="M-5-6 6 0-5 6Z"/>`;
+  });
+  // etichette: a destra, a sinistra, sopra o sotto, dove non toccano altro
+  penna.font = "650 15px Figtree, sans-serif";
+  const numeri = a => a.every((x, i) => !i || x === a[i - 1] + 1) && a.length > 2 ? a[0] + 1 + "–" + (a[a.length - 1] + 1) : a.map(x => x + 1).join(", ");
+  N.forEach(q => { q.nu = numeri(q.tappe); q.r = q.nu.length > 2 ? 11 + q.nu.length * 2.6 : 12; });
+  const pieni = N.map(q => [q.x - q.r, q.y - 12, q.x + q.r, q.y + 12]), tocca = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  const punti = N.map(q => {
+    const nome = elenco(q.nomi), w = penna.measureText(nome).width + 4;
+    const prove = [[q.x + q.r + 6, q.y + 5, "start"], [q.x - q.r - 6, q.y + 5, "end"], [q.x, q.y - 19, "middle"], [q.x, q.y + 28, "middle"]].map(([x, y, a], i) => { const x0 = a === "start" ? x : a === "end" ? x - w : x - w / 2, b = [x0, y - 13, x0 + w, y + 5]; return { x, y, a, b, male: pieni.reduce((s, p) => s + tocca(p, b), 0) * 3 + rotte.filter(p => p[0] > b[0] && p[0] < b[2] && p[1] > b[1] && p[1] < b[3]).length * 25 + Math.max(0, -x0) * 60 + Math.max(0, x0 + w - W) * 60 + Math.max(0, 13 - y) * 60 + Math.max(0, y + 5 - H) * 60 + i }; }).sort((a, b) => a.male - b.male)[0];
+    pieni.push(prove.b);
+    return `<g class="punto" data-tappe="${q.tappe.join(" ")}">${q.nu.length > 2 ? `<rect x="${r1(q.x - q.r)}" y="${r1(q.y - 12)}" width="${r1(q.r * 2)}" height="24" rx="12"/>` : `<circle cx="${r1(q.x)}" cy="${r1(q.y)}" r="12"/>`}<text class="nu" x="${r1(q.x)}" y="${r1(q.y + 4.5)}" text-anchor="middle">${q.nu}</text><text class="et" x="${r1(prove.x)}" y="${r1(prove.y)}" text-anchor="${prove.a}">${esc(nome)}</text></g>`;
+  }).join("");
+  el.hidden = false;
+  el.innerHTML = `<svg viewBox="0 0 ${r1(W)} ${r1(H)}" role="img" aria-label="${esc("Mappa del giro: " + v.tappe.map(t => t.dove).join(", "))}"><path d="${terra}" fill="${esc(colori(m)[1])}"/><g fill="none" stroke="#2A1458" stroke-width="3" stroke-linecap="round">${vie}</g><g fill="#2A1458">${frecce}</g>${punti}</svg>${modi.has("volo") ? `<p>${modi.size > 1 ? "Puntini: in volo. Linea piena: via terra o via mare." : "Puntini: in volo."}</p>` : ""}`;
+}
+let occhio = null;
+function segui() { // evidenzia sulla mappa la tappa che stai leggendo
+  if (occhio) occhio.disconnect(); if (!("IntersectionObserver" in window)) return;
+  occhio = new IntersectionObserver(E => E.forEach(e => { if (e.isIntersecting) { const i = String(e.target.querySelector(".dormire").dataset.i); tutti(".punto").forEach(p => p.classList.toggle("attivo", p.dataset.tappe.split(" ").includes(i))); } }), { rootMargin: "-42% 0px -52% 0px" });
+  tutti(".tappa").forEach(t => occhio.observe(t));
+}
+
+// ---------- Idee: sono le issue aperte del repo ----------
 let ISSUE = null, STATO_ISSUE = "carico";
 function campi(b) { const o = {}; String(b || "").split(/^### /m).slice(1).forEach(x => { const i = x.indexOf("\n"), t = x.slice(i).trim(); if (i > 0 && t && t !== "_No response_") o[x.slice(0, i).trim().toLowerCase()] = t; }); return o; }
-async function leggiProposte() {
+async function leggiIdee() {
   try {
     const r = await fetch(`https://api.github.com/repos/${REPO}/issues?state=open&per_page=100`, { headers: { Accept: "application/vnd.github+json" } });
     if (!r.ok) throw r.status;
     ISSUE = (await r.json()).filter(i => !i.pull_request); STATO_ISSUE = "ok";
   } catch (e) { STATO_ISSUE = "errore"; }
-  disegnaProposte();
+  const l = $("lista"); if (l) l.innerHTML = idee(METE.get(l.dataset.meta));
 }
-function disegnaProposte() {
-  $("nuova").href = GH + "/issues/new?template=proposta.yml"; $("guida").href = GH + "#aggiungere-qualcosa";
-  const l = $("lista");
-  if (STATO_ISSUE === "carico") l.innerHTML = `<p class="vuoto">Carico le proposte…</p>`;
-  else if (STATO_ISSUE === "errore") l.innerHTML = `<p class="vuoto">Qui le proposte non si caricano. Le trovi tutte <a href="${GH}/issues">su GitHub</a>.</p>`;
-  else if (!ISSUE.length) l.innerHTML = `<p class="vuoto">Ancora nessuna proposta. La prima può essere la tua.</p>`;
-  else l.innerHTML = `<ul class="lista">${ISSUE.map(i => { const c = campi(i.body), v = (i.reactions && i.reactions["+1"]) || 0; return `<li><h3><a href="${url(i.html_url)}" target="_blank" rel="noopener">${esc(i.title)}</a></h3><span class="voti">👍 ${v}</span><span class="chi">${esc([c.meta, c.tipo].filter(Boolean).join(", "))}${c.meta || c.tipo ? ", " : ""}proposta da ${esc(i.user && i.user.login)}</span><p>${esc((c.descrizione || i.body || "").slice(0, 400))}</p>${c.prezzo ? `<p>${esc(c.prezzo)}</p>` : ""}${/^https?:\/\//i.test(c.link || "") ? `<p><a href="${url(c.link)}" target="_blank" rel="noopener nofollow">Apri il link</a></p>` : ""}</li>`; }).join("")}</ul>`;
+const sezioneIdee = m => `<section class="idee" id="idee"><div class="largo"><h2 tabindex="-1">${m ? "Idee per questa meta" : "Le idee del gruppo"}</h2><p>Una casa, un’attività, una tappa diversa${m ? "" : ", una meta nuova"}: compila il modulo e l’idea compare qui. Per votare, aprila e metti 👍.</p>
+  <div class="azioni"><a class="pieno" href="${NUOVA}" target="_blank" rel="noopener">${ico("piu")}Aggiungi un’idea</a><span>Serve un account GitHub gratuito. Se non ce l’hai, scrivila nel gruppo.</span></div><div id="lista" data-meta="${m ? esc(m.id) : ""}" aria-live="polite">${idee(m)}</div></div></section>`;
+function idee(m) {
+  if (STATO_ISSUE === "carico") return `<p class="nulla">Carico le idee…</p>`;
+  if (STATO_ISSUE === "errore") return `<p class="nulla">Adesso le idee non si caricano. Le trovi tutte <a href="${GH}/issues">su GitHub</a>.</p>`;
+  const L = ISSUE.map(i => ({ i, c: campi(i.body) })).filter(({ c }) => !m || c.meta === m.nome || c.meta === "Vale per tutte");
+  if (!L.length) return `<p class="nulla">Ancora nessuna idea. La prima può essere la tua.</p>`;
+  return `<ul>${L.map(({ i, c }) => `<li><h3><a href="${url(i.html_url)}" target="_blank" rel="noopener">${esc(i.title)}</a></h3><p class="tenue">${esc([c.meta, c.tipo].filter(Boolean).join(", "))}</p><p>${esc((c.descrizione || i.body || "").slice(0, 400))}</p>${c.prezzo ? `<p>${esc(c.prezzo)}</p>` : ""}${/^https?:\/\//i.test(c.link || "") ? `<p><a href="${url(c.link)}" target="_blank" rel="noopener nofollow">Apri il link</a></p>` : ""}<p class="piede"><span>di ${esc(i.user && i.user.login)}</span><span>👍 ${(i.reactions && i.reactions["+1"]) || 0}</span></p></li>`).join("")}</ul>`;
 }
-function disegnaScadenze() {
-  const oggi = Date.now(); let trovata = false;
-  $("scadenze").innerHTML = (V.scadenze || []).map(s => { const p = giorno(s.entro) + G < oggi, x = !p && !trovata; if (x) trovata = true; return `<li class="${p ? "passata" : x ? "prossima" : ""}"><span>${fmt(giorno(s.entro), { day: "numeric", month: "long" })}</span><span>${esc(s.cosa)}</span></li>`; }).join("");
-  $("piede").innerHTML = `Prezzi visti il ${esc(V.prezziVisti)} su Skyscanner e Booking per ${V.persone} adulti, non bloccati. <a href="${GH}">Codice e istruzioni su GitHub</a>.`;
+
+// ---------- Vassoio e messaggio per il gruppo ----------
+let svanisce;
+function vassoio(nota) {
+  const S = stato.scelte.map(id => METE.get(id)).filter(Boolean);
+  $("barra").hidden = !S.length; document.body.classList.toggle("vassoio", !!S.length);
+  $("avviso").textContent = nota || ""; clearTimeout(svanisce); if (nota) svanisce = setTimeout(() => { $("avviso").textContent = ""; }, 7000);
+  $("presi").innerHTML = `<div class="presi"><span>${S.length > 1 ? "Le tue due" : "Te ne resta una"}</span>${S.map(m => `<button type="button" class="preso" data-scegli="${esc(m.id)}" data-togli><span class="vh">Togli </span>${esc(m.nome)}${ico("no")}</button>`).join("")}</div><button type="button" class="pieno" data-manda ><span>Manda<span class="lungo"> nel gruppo</span></span></button>`;
+}
+function messaggio() {
+  const S = stato.scelte.map(id => METE.get(id)).filter(Boolean);
+  return `Per agosto ${S.length > 1 ? "le mie due sono" : "la mia è"}:\n${S.map(m => { const v = versione(m); return `- ${m.nome}, ${v.nome}: ${tondo(conto(m, v))}`; }).join("\n")}\n${stato.tetto ? `Al massimo spenderei ${num(+stato.tetto)} €.\n` : ""}\nPrezzi a testa da ${stato.citta}, case ${CASE[stato.fascia]}.\n${location.protocol === "https:" ? location.origin + location.pathname : SITO}`;
+}
+function scriviMessaggio() { $("testo").value = messaggio(); collega(); }
+const collega = () => { $("whatsapp").href = "https://wa.me/?text=" + encodeURIComponent($("testo").value); };
+
+// ---------- Percorso nell'indirizzo: #brasile/13-notti/volo ----------
+let ora = null, altezza = 0;
+function dove() {
+  const [a, b, c] = decodeURIComponent(location.hash.slice(1)).split("/"), m = METE.get(a);
+  if (!m) return { parte: a };
+  return { m, v: m.versioni.find(x => x.id === b) || versione(m), parte: c };
+}
+function disegna(q) {
+  $("vista").innerHTML = q.m ? paginaMeta(q.m, q.v) : primaPagina();
+  document.title = (q.m ? q.m.nome + ", " : "") + "Estate 2027" + (q.m ? "" : ": dove andiamo?");
+  document.querySelector("meta[name=theme-color]").content = q.m ? colori(q.m)[0] : "#FFE04A";
+  if (q.m) { disegnaMappa(q.m, q.v); segui(); const a = document.querySelector(".mete [aria-current]"), l = a && a.parentElement; if (l) l.scrollLeft = a.offsetLeft - l.offsetLeft - 110; } else etichetteCorte();
+}
+const etichetteCorte = () => tutti(".pezzo").forEach(p => p.classList.toggle("tagliato", p.firstChild.scrollWidth > p.firstChild.clientWidth + 1));
+function porta(id, liscio) { const e = $(id); if (!e) return; e.scrollIntoView({ behavior: liscio && !FERMO.matches ? "smooth" : "instant", block: "start" }); const h = e.querySelector("h2, h3"); if (h) h.focus({ preventScroll: true }); }
+function vai(prima) {
+  const q = dove(), chiave = q.m ? q.m.id + "/" + q.v.id : "";
+  if (q.m) { stato.versione[q.m.id] = q.v.id; salva(); }
+  if (!prima && ora && ora.chiave === chiave) { if (q.parte) porta(q.parte, true); else scrollTo({ top: 0, behavior: FERMO.matches ? "instant" : "smooth" }); return; }
+  const da = ora; if (da && !da.m) altezza = scrollY;
+  $("avviso").textContent = "";
+  const cambia = () => {
+    disegna(q); ora = Object.assign({ chiave }, q);
+    if (q.parte && $(q.parte)) porta(q.parte); else { scrollTo({ top: !q.m && da ? altezza : 0, behavior: "instant" }); if (!prima) $("titolo").focus({ preventScroll: true }); }
+  };
+  // il ghiacciolo toccato diventa quello della pagina nuova
+  const nome = (m, x) => { const g = document.querySelector(`.gusti [data-gusto="${m.id}"] .gh`); if (g) g.style.viewTransitionName = x; };
+  if (prima || !document.startViewTransition || FERMO.matches) return cambia();
+  if (q.m && da && !da.m) nome(q.m, "ghiacciolo");
+  document.startViewTransition(() => { cambia(); if (!q.m && da && da.m) nome(da.m, "ghiacciolo"); }).finished.finally(() => { if (!q.m && da && da.m) nome(da.m, ""); });
+}
+function aggiorna() { // cambia solo ciò che dipende dalle scelte, senza ridisegnare foto e mappa
+  tutti("[data-prezzo]").forEach(e => { const [a, b] = e.dataset.prezzo.split("/"), m = METE.get(a); e.textContent = tondo(conto(m, m.versioni.find(v => v.id === b))); });
+  tutti("[data-k]").forEach(b => b.setAttribute("aria-pressed", stato[b.dataset.k] === b.dataset.v));
+  tutti("[data-gusto]").forEach(e => e.classList.toggle("scelta", stato.scelte.includes(e.dataset.gusto)));
+  tutti(".voglio[data-scegli]").forEach(b => b.setAttribute("aria-pressed", stato.scelte.includes(b.dataset.scegli)));
+  if (ora && ora.m) {
+    tutti(".dormire").forEach(e => { const a = e.querySelector("details[open]"); e.innerHTML = dormire(ora.m, ora.v, +e.dataset.i); const n = e.querySelector("details"); if (a && n) n.open = true; });
+    $("voli").innerHTML = voli(ora.v); $("spese").innerHTML = spese(ora.m, ora.v);
+  } else if ($("tabella")) $("tabella").innerHTML = tabella([...METE.values()]);
 }
 
 // ---------- Interazioni ----------
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.k) { stato[b.dataset.k] = b.dataset.v; salva(); disegnaTesta(); disegnaMeta(); document.querySelector(`[data-k="${b.dataset.k}"][data-v="${b.dataset.v}"]`).focus(); }
-  if (b.dataset.ver) { history.replaceState(null, "", "#" + b.dataset.ver); disegnaTesta(); disegnaMeta(); document.querySelector(`[data-ver="${b.dataset.ver}"]`).focus({ preventScroll: true }); }
-  if (b.dataset.vai) $(b.dataset.vai).scrollIntoView();
+  const d = b.dataset;
+  if (d.k) { stato[d.k] = d.v; salva(); aggiorna(); }
+  else if (d.ver) { const y = scrollY; history.replaceState(null, "", "#" + d.ver); const q = dove(); stato.versione[q.m.id] = q.v.id; salva(); disegna(q); ora = Object.assign({ chiave: d.ver }, q); scrollTo({ top: y, behavior: "instant" }); document.querySelector(`[data-ver="${d.ver}"]`).focus({ preventScroll: true }); }
+  else if (d.scegli) {
+    const id = d.scegli, i = stato.scelte.indexOf(id); let nota = "";
+    if (i >= 0) stato.scelte.splice(i, 1); else if (stato.scelte.length > 1) nota = `Ne hai già due: togline una per scegliere ${METE.get(id).nome}.`; else stato.scelte.push(id);
+    salva(); aggiorna(); vassoio(nota);
+    if ("togli" in d) { const t = document.querySelector(".preso") || document.querySelector(`.voglio[data-scegli="${id}"]`) || $("titolo"); t.focus({ preventScroll: true }); }
+  }
+  else if ("manda" in d) { $("tetto").value = stato.tetto; scriviMessaggio(); $("invio").showModal(); }
+  else if ("chiudi" in d) $("invio").close();
+  else if (b.id === "copia") { const t = $("testo"), ok = () => { b.textContent = "Copiato"; setTimeout(() => { b.textContent = "Copia il testo"; }, 1800); }; (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(ok, () => { t.select(); document.execCommand("copy"); ok(); }); }
 });
+$("tetto").innerHTML = `<option value="">Non lo dico</option>` + [1500, 2000, 2500, 3000, 3500, 4000].map(n => `<option value="${n}">${num(n)} €</option>`).join("");
+$("tetto").addEventListener("change", e => { stato.tetto = e.target.value; salva(); scriviMessaggio(); });
+$("testo").addEventListener("input", collega);
+$("invio").addEventListener("click", e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+document.querySelector(".chiudi").innerHTML = ico("no");
 document.addEventListener("error", e => { if (e.target.tagName === "IMG") e.target.remove(); }, true);
-const vaiAllaMeta = () => { $("meta").scrollIntoView(); const t = $("titoloMeta"); if (t) t.focus({ preventScroll: true }); };
-window.addEventListener("hashchange", () => { disegnaTesta(); disegnaMeta(); vaiAllaMeta(); });
-document.addEventListener("click", e => { const r = e.target.closest("a.riga"); if (r && r.getAttribute("href") === location.hash) { e.preventDefault(); vaiAllaMeta(); } });
+window.addEventListener("hashchange", () => vai());
+document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute("href") === (location.hash || "#")) { e.preventDefault(); vai(); } });
+let larghezza = innerWidth, attesa;
+addEventListener("resize", () => { if (innerWidth === larghezza) return; larghezza = innerWidth; clearTimeout(attesa); attesa = setTimeout(() => { if (ora && ora.m) disegnaMappa(ora.m, ora.v); else etichetteCorte(); }, 120); });
 
 (async () => {
-  await carica("viaggio");
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  await Promise.all([carica("viaggio"), carica("mappe")]);
   await Promise.all(V.mete.map(carica));
   const ordine = V.mete.map(id => METE.get(id)).filter(Boolean); METE.clear(); ordine.forEach(m => METE.set(m.id, m));
-  disegnaTesta(); disegnaMeta(); disegnaProposte(); disegnaScadenze(); leggiProposte();
-  if (METE.has(decodeURIComponent(location.hash.slice(1)).split("/")[0])) $("meta").scrollIntoView();
+  stato.scelte = stato.scelte.filter(id => METE.has(id)).slice(0, 2);
+  if (document.fonts) await Promise.race([document.fonts.load("650 15px Figtree"), new Promise(r => setTimeout(r, 800))]);
+  vai(true); vassoio(); leggiIdee();
+  $("piede").innerHTML = `<p>Prezzi visti il ${esc(V.prezziVisti)} su Skyscanner e Booking per ${V.persone} adulti, non bloccati.</p><p><a href="${GH}#aggiungere-qualcosa">Come modificare la pagina</a></p>`;
 })();
 </script>
 </body>

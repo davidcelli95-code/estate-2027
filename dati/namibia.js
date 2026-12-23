@@ -9,19 +9,130 @@ meta({
     src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Dead_Vlei%2C_Sossusvlei%2C_Namibia%2C_2018-08-06%2C_DD_097.jpg/1280px-Dead_Vlei%2C_Sossusvlei%2C_Namibia%2C_2018-08-06%2C_DD_097.jpg",
     alt: "Deadvlei ad agosto",
     credito: "Diego Delso, CC BY-SA 4.0",
+    fuoco: "50% 70%",
   },
-  galleria: [
-    {
-      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Sossusvlei-view-from-above.jpg/1280px-Sossusvlei-view-from-above.jpg",
-      alt: "Sossusvlei dall'alto",
-      credito: "Moongateclimber, pubblico dominio",
-    },
-  ],
   frase: "Dune, oceano e safari in un viaggio di strada in 4x4.",
   clima: "Inverno secco: sereno, 20–27 °C di giorno. Le notti nel deserto scendono vicino a zero.",
   fuso: "Nessuna differenza",
   pro: ["Paesaggi che non assomigliano a niente altro", "Meteo quasi garantito", "Nessun fuso orario"],
   contro: ["È la più cara", "2.500–3.000 km, in buona parte su sterrato", "In 5 servono due 4x4"],
+  // Le righe della tabella che mette a confronto le mete
+  inBreve: {
+    "Come ci si muove": "Due 4x4, 2.500–3.000 km in gran parte sterrati",
+    "Tempo ad agosto": "Sereno, 20–27 °C. Notti vicino a zero",
+    "Documenti e salute": "Passaporto, visto da circa 90 USD, patente internazionale",
+  },
+  // Foto e posizione di ogni tappa. La prima foto è uno strato del ghiacciolo, la seconda sta nel giro
+  luoghi: {
+    Windhoek: {
+      lat: -22.57,
+      lon: 17.084,
+      foto: [
+        {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Iglesia_de_Cristo%2C_Windhoek%2C_Namibia%2C_2018-08-04%2C_DD_02.jpg/1280px-Iglesia_de_Cristo%2C_Windhoek%2C_Namibia%2C_2018-08-04%2C_DD_02.jpg",
+          alt: "La Christuskirche di Windhoek",
+          credito: "Diego Delso, CC BY-SA 4.0",
+          fuoco: "50% 40%",
+        },
+      ],
+    },
+    Sossusvlei: {
+      lat: -24.73,
+      lon: 15.35,
+      foto: [
+        {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Lone_tree_in_front_of_Dune_45_Sossusvlei_Namibia.jpg/1280px-Lone_tree_in_front_of_Dune_45_Sossusvlei_Namibia.jpg",
+          alt: "Un albero davanti alla Duna 45",
+          credito: "Axel Tschentscher, CC BY-SA 4.0",
+          fuoco: "50% 62%",
+        },
+        {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/006_Dune_45_in_Sossusvlei_at_sunrise_Photo_by_Giles_Laurent.jpg/1280px-006_Dune_45_in_Sossusvlei_at_sunrise_Photo_by_Giles_Laurent.jpg",
+          alt: "La Duna 45 all'alba",
+          credito: "Giles Laurent, CC BY-SA 4.0",
+          fuoco: "50% 45%",
+        },
+      ],
+    },
+    Swakopmund: {
+      lat: -22.683,
+      lon: 14.533,
+      foto: [
+        {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Sandwich_Harbour_15.jpg/1280px-Sandwich_Harbour_15.jpg",
+          alt: "Le dune sull'oceano a Sandwich Harbour",
+          credito: "Lidine Mia, CC BY-SA 4.0",
+          fuoco: "50% 60%",
+        },
+        {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Cape_fur_seals%2C_Namibia_%2851874891512%29.jpg/1280px-Cape_fur_seals%2C_Namibia_%2851874891512%29.jpg",
+          alt: "Le otarie della costa",
+          credito: "flowcomm, CC BY 2.0",
+          fuoco: "50% 55%",
+        },
+      ],
+    },
+    Spitzkoppe: {
+      lat: -21.826,
+      lon: 15.195,
+      foto: [
+        {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Soitzkoppe.jpg/1280px-Soitzkoppe.jpg",
+          alt: "L'arco di roccia di Spitzkoppe",
+          credito: "Gypsy92, CC BY 4.0",
+          fuoco: "50% 45%",
+        },
+      ],
+    },
+    Damaraland: {
+      lat: -20.595,
+      lon: 14.372,
+      foto: [
+        {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/016c_Desert-adapted_elephant_dust_bathing_in_Damaraland_Photo_by_Giles_Laurent.jpg/1280px-016c_Desert-adapted_elephant_dust_bathing_in_Damaraland_Photo_by_Giles_Laurent.jpg",
+          alt: "Un elefante del deserto nel Damaraland",
+          credito: "Giles Laurent, CC BY-SA 4.0",
+          fuoco: "50% 40%",
+        },
+        {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Twyfelfontein_%289207985694%29.jpg/1280px-Twyfelfontein_%289207985694%29.jpg",
+          alt: "Le rocce rosse di Twyfelfontein",
+          credito: "V. Epiney, CC BY-SA 2.0",
+          fuoco: "50% 60%",
+        },
+      ],
+    },
+    Etosha: {
+      lat: -19.05,
+      lon: 16.2,
+      foto: [
+        {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/182_Angolan_giraffe_drinking_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg/1280px-182_Angolan_giraffe_drinking_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg",
+          alt: "Una giraffa beve a una pozza di Etosha",
+          credito: "Giles Laurent, CC BY-SA 4.0",
+          fuoco: "50% 62%",
+        },
+        {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Elephant_family_at_Gemsbokvlakte_waterhole%2C_Etosha_National_Park%2C_Namibia.jpg/1280px-Elephant_family_at_Gemsbokvlakte_waterhole%2C_Etosha_National_Park%2C_Namibia.jpg",
+          alt: "Elefanti alla pozza di Gemsbokvlakte, Etosha",
+          credito: "Christoph Strässler, CC BY-SA 2.0",
+          fuoco: "50% 62%",
+        },
+      ],
+    },
+    Otjiwarongo: {
+      lat: -20.464,
+      lon: 16.653,
+      foto: [
+        {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Waterberg_from_Restcamp.jpg/1280px-Waterberg_from_Restcamp.jpg",
+          alt: "L'altopiano del Waterberg",
+          credito: "Daniel Kraft, CC BY-SA 3.0",
+          fuoco: "50% 55%",
+        },
+      ],
+    },
+  },
   versioni: [
     {
       id: "12-notti",
@@ -30,18 +141,31 @@ meta({
       tappe: [
         { dove: "Windhoek", dal: "2027-08-01", notti: 1, alloggio: "windhoek", testo: "Arrivo alle 07:55. Ritiro dei 4x4, spesa grossa, riposo." },
         { dove: "Sossusvlei", dal: "2027-08-02", notti: 2, alloggio: "sesriem", testo: "Dune all'alba, Deadvlei, canyon di Sesriem." },
-        { dove: "Swakopmund", dal: "2027-08-04", notti: 2, alloggio: "swakop", testo: "Sandboarding, kayak con le otarie. Letto vero e doccia calda." },
+        {
+          dove: "Swakopmund",
+          dal: "2027-08-04",
+          notti: 2,
+          alloggio: "swakop",
+          testo: "Sandboarding, kayak con le otarie. Letto vero e doccia calda.",
+        },
         { dove: "Spitzkoppe", dal: "2027-08-06", notti: 1, alloggio: "spitzkoppe", testo: "Rocce rosse e cielo stellato." },
         { dove: "Damaraland", dal: "2027-08-07", notti: 2, alloggio: "khorixas", testo: "Incisioni di Twyfelfontein, elefanti del deserto." },
         { dove: "Etosha", dal: "2027-08-09", notti: 3, alloggio: "etosha", testo: "Safari con la propria auto, pozze illuminate di notte." },
-        { dove: "Otjiwarongo", dal: "2027-08-12", notti: 1, alloggio: "otji", testo: "A metà strada verso Windhoek. Il 13 riconsegna e volo alle 19:25." },
+        {
+          dove: "Otjiwarongo",
+          dal: "2027-08-12",
+          notti: 1,
+          alloggio: "otji",
+          testo: "A metà strada verso Windhoek. Il 13 riconsegna e volo alle 19:25.",
+          breve: "Otji",
+        },
       ],
       voli: [
         {
           da: "Milano",
           tratta: "Malpensa–Windhoek con Condor via Francoforte",
-          andata: "sab 31 lug 16:50 → 07:55 (15h05)",
-          ritorno: "ven 13 ago 19:25 → 11:00 (15h35)",
+          andata: "sab 31 lug 16:50 → 07:55 +1 (15h05)",
+          ritorno: "ven 13 ago 19:25 → 11:00 +1 (15h35)",
           prezzo: 1263,
           link: "https://www.skyscanner.it/trasporti/voli/mila/wdh/270731/270813/?adultsv2=5&cabinclass=economy&rtn=1&currency=EUR",
           scelto: true,
@@ -49,8 +173,8 @@ meta({
         {
           da: "Roma",
           tratta: "Fiumicino–Windhoek con Condor via Francoforte",
-          andata: "sab 31 lug 16:50 → 07:55 (15h05)",
-          ritorno: "ven 13 ago 19:25 → 10:15 (14h50)",
+          andata: "sab 31 lug 16:50 → 07:55 +1 (15h05)",
+          ritorno: "ven 13 ago 19:25 → 10:15 +1 (14h50)",
           prezzo: 1283,
           link: "https://www.skyscanner.it/trasporti/voli/rome/wdh/270731/270813/?adultsv2=5&cabinclass=economy&rtn=1&currency=EUR",
           scelto: true,

@@ -1,5 +1,5 @@
-name: Proposta per il viaggio
-description: Un alloggio, un'attività, un volo o una meta nuova. Compare da sola nella pagina.
+name: Un'idea per il viaggio
+description: Una casa, un'attività, un volo, una tappa o una meta nuova. Compare da sola nella pagina.
 title: "Scrivi qui un titolo breve"
 body:
   - type: dropdown

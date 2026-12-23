@@ -6,30 +6,94 @@ meta({
   bandiera: "🇨🇷",
   colori: ["#FF9F8A", "#93D6CB"],
   foto: {
-    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Arenal_volcano_%2870785p%29_%28cropped%29.jpg/1280px-Arenal_volcano_%2870785p%29_%28cropped%29.jpg",
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Arenal_volcano_%2870785p%29.jpg/1280px-Arenal_volcano_%2870785p%29.jpg",
     alt: "Il vulcano Arenal",
     credito: "Rhododendrites, CC BY-SA 4.0",
   },
-  galleria: [
-    {
-      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Samara_Beach.jpg/1280px-Samara_Beach.jpg",
-      alt: "La spiaggia di Sámara",
-      credito: "Noriel Rullamas, CC BY-SA 4.0",
-    },
-  ],
   frase: "Tartarughe, vulcano, foresta nuvolosa e mare sul Pacifico, in 4x4.",
-  clima: "È il punto debole: agosto è stagione delle piogge. Mattine spesso buone, scrosci nel pomeriggio. Non si può contare sul mare tutti i giorni.",
+  clima:
+    "È il punto debole: agosto è stagione delle piogge. Mattine spesso buone, scrosci nel pomeriggio. Non si può contare sul mare tutti i giorni.",
   fuso: "8 ore indietro",
   pro: [
     "Fauna facile da vedere, con le tartarughe che depongono le uova a Tortuguero",
     "Tante attività: terme, rafting, zipline, canyoning",
     "Facile da girare in autonomia",
   ],
-  contro: [
-    "Stagione delle piogge",
-    "Le attività costano 50–130 dollari l'una",
-    "I voli migliori passano dagli USA: serve l'ESTA",
-  ],
+  contro: ["Stagione delle piogge", "Le attività costano 50–130 dollari l'una", "I voli migliori passano dagli USA: serve l'ESTA"],
+  // Le righe della tabella che mette a confronto le mete
+  inBreve: {
+    "Come ci si muove": "4x4 a noleggio e una barca",
+    "Tempo ad agosto": "Piogge: mattine spesso buone, scrosci al pomeriggio",
+    "Documenti e salute": "Passaporto, più ESTA se si passa dagli USA",
+  },
+  // Foto e posizione di ogni tappa. La prima foto è uno strato del ghiacciolo, la seconda sta nel giro
+  luoghi: {
+    Alajuela: { lat: 10.017, lon: -84.214 },
+    Tortuguero: {
+      lat: 10.543,
+      lon: -83.503,
+      foto: [
+        {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/It%27s_Not_Easy_Being_Green_%2827481834573%29.jpg/1280px-It%27s_Not_Easy_Being_Green_%2827481834573%29.jpg",
+          alt: "Una tartarughina verde a Tortuguero",
+          credito: "Los Paseos, CC BY-SA 2.0",
+          fuoco: "50% 48%",
+        },
+        {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Tortuguero_boat_trip.JPG/1280px-Tortuguero_boat_trip.JPG",
+          alt: "In barca nei canali di Tortuguero",
+          credito: "Lars0001, pubblico dominio",
+          fuoco: "50% 60%",
+        },
+      ],
+    },
+    "La Fortuna": {
+      lat: 10.47,
+      lon: -84.643,
+      foto: [
+        {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Arenal_volcano_%2870785p%29_%28cropped%29.jpg/1280px-Arenal_volcano_%2870785p%29_%28cropped%29.jpg",
+          alt: "Il vulcano Arenal, sopra La Fortuna",
+          credito: "Rhododendrites, CC BY-SA 4.0",
+        },
+        {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Costa_Rica_%286110177597%29.jpg/1280px-Costa_Rica_%286110177597%29.jpg",
+          alt: "La cascata di La Fortuna",
+          credito: "Javier Losa, CC BY 2.0",
+        },
+      ],
+    },
+    Monteverde: {
+      lat: 10.3,
+      lon: -84.82,
+      foto: [
+        {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Monteverde_puente.jpg/1280px-Monteverde_puente.jpg",
+          alt: "Un ponte sospeso nella riserva di Monteverde",
+          credito: "Haakon S. Krohn, CC BY-SA 3.0",
+          fuoco: "50% 65%",
+        },
+      ],
+    },
+    Sámara: {
+      lat: 9.881,
+      lon: -85.529,
+      foto: [
+        {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/2021_Playa_Samara_Costa_Rica_enero_2021_16.jpg/1280px-2021_Playa_Samara_Costa_Rica_enero_2021_16.jpg",
+          alt: "Tramonto sulla spiaggia di Sámara",
+          credito: "Julián Monge-Nájera, CC BY-SA 4.0",
+          fuoco: "50% 70%",
+        },
+        {
+          src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Samaragusto.jpg/1280px-Samaragusto.jpg",
+          alt: "Tavoli sulla spiaggia a Sámara",
+          credito: "Mark-Weiss16, CC BY-SA 4.0",
+          fuoco: "50% 70%",
+        },
+      ],
+    },
+  },
   versioni: [
     {
       id: "12-notti",
@@ -51,7 +115,13 @@ meta({
           testo: "Si arriva solo in barca. Uscita notturna con guida per la tartaruga verde.",
         },
         { dove: "La Fortuna", dal: "2027-08-05", notti: 3, alloggio: "fortuna", testo: "Vulcano Arenal, terme, cascata, canyoning, rafting." },
-        { dove: "Monteverde", dal: "2027-08-08", notti: 2, alloggio: "monteverde", testo: "Foresta nuvolosa, ponti sospesi, zipline, camminata notturna." },
+        {
+          dove: "Monteverde",
+          dal: "2027-08-08",
+          notti: 2,
+          alloggio: "monteverde",
+          testo: "Foresta nuvolosa, ponti sospesi, zipline, camminata notturna.",
+        },
         { dove: "Sámara", dal: "2027-08-10", notti: 3, alloggio: "samara", testo: "Mare e surf in una baia riparata." },
         { dove: "Alajuela", dal: "2027-08-13", notti: 1, alloggio: "alajuela", testo: "Rientro, 4–5 ore di strada. Il 14 si vola intorno alle 13." },
       ],
@@ -60,7 +130,7 @@ meta({
           da: "Milano",
           tratta: "Malpensa–San José con KLM via Amsterdam, ritorno Delta via Atlanta",
           andata: "lun 2 ago 10:15 → 16:20 (14h05)",
-          ritorno: "sab 14 ago 13:20 → 13:00 (15h40)",
+          ritorno: "sab 14 ago 13:20 → 13:00 +1 (15h40)",
           prezzo: 1189,
           link: "https://www.skyscanner.it/trasporti/voli/mila/sjo/270802/270814/?adultsv2=5&cabinclass=economy&rtn=1&currency=EUR",
           scelto: true,
@@ -69,7 +139,7 @@ meta({
           da: "Roma",
           tratta: "Fiumicino–San José con United via Newark, ritorno via Washington",
           andata: "lun 2 ago 11:00 → 20:19 (17h19)",
-          ritorno: "sab 14 ago 12:55 → 13:20 (16h25)",
+          ritorno: "sab 14 ago 12:55 → 13:20 +1 (16h25)",
           prezzo: 1268,
           link: "https://www.skyscanner.it/trasporti/voli/rome/sjo/270802/270814/?adultsv2=5&cabinclass=economy&rtn=1&currency=EUR",
           scelto: true,
@@ -78,7 +148,7 @@ meta({
           da: "Milano",
           tratta: "Senza USA: KLM e Copa via Amsterdam e Panama",
           andata: "dom 1 ago 06:40 → 18:34 (19h54)",
-          ritorno: "ven 13 ago 18:25 → 18:00 (15h35)",
+          ritorno: "ven 13 ago 18:25 → 18:00 +1 (15h35)",
           prezzo: 1312,
           link: "https://www.skyscanner.it/trasporti/voli/mila/sjo/270801/270813/?adultsv2=5&cabinclass=economy&rtn=1&currency=EUR",
         },
@@ -86,7 +156,7 @@ meta({
           da: "Roma",
           tratta: "Senza USA: Air Canada via Montreal",
           andata: "dom 1 ago 11:30 → 20:20 (16h50)",
-          ritorno: "sab 14 ago 07:15 → 12:30 (21h15)",
+          ritorno: "sab 14 ago 07:15 → 12:30 +1 (21h15)",
           prezzo: 1352,
           link: "https://www.skyscanner.it/trasporti/voli/rome/sjo/270801/270814/?adultsv2=5&cabinclass=economy&rtn=1&currency=EUR",
         },
@@ -264,11 +334,6 @@ meta({
     { titolo: "Balene", testo: "Ad agosto le megattere sono a Uvita, sul Pacifico sud: si può mettere al posto di Sámara, ma piove di più." },
     { titolo: "Salute", testo: "Nessun vaccino obbligatorio dall'Italia. Repellente forte: con le piogge ci sono più zanzare." },
   ],
-  documenti: [
-    "Passaporto",
-    "Niente visto",
-    "ESTA se si passa dagli USA, circa 40 USD",
-    "Patente e carta di credito del guidatore",
-  ],
+  documenti: ["Passaporto", "Niente visto", "ESTA se si passa dagli USA, circa 40 USD", "Patente e carta di credito del guidatore"],
   notion: "https://app.notion.com/p/43f97b2a5b418143920fefdb4c619344",
 });
