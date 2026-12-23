@@ -52,9 +52,11 @@ button { cursor: pointer; }
 /* Il ghiacciolo: ogni strato è una tappa, alto quanto le notti */
 .gh { display: block; container-type: inline-size; position: relative; isolation: isolate; }
 .corpo { display: block; position: relative; aspect-ratio: 1 / var(--alto, 1.7); --m: 0px; transition: --m .32s cubic-bezier(.3, 1.4, .6, 1); }
-.morso { position: absolute; inset: 0; /* tre cerchi: compaiono quando la meta è scelta */
-  -webkit-mask: radial-gradient(circle at 92% 17cqw, #0000 calc(var(--k) - 1px), #000 var(--k)), radial-gradient(circle at 73% 1.5cqw, #0000 calc(var(--k) * .92 - 1px), #000 calc(var(--k) * .92)), radial-gradient(circle at 101% 38cqw, #0000 calc(var(--k) * .95 - 1px), #000 calc(var(--k) * .95));
-  mask: radial-gradient(circle at 92% 17cqw, #0000 calc(var(--k) - 1px), #000 var(--k)), radial-gradient(circle at 73% 1.5cqw, #0000 calc(var(--k) * .92 - 1px), #000 calc(var(--k) * .92)), radial-gradient(circle at 101% 38cqw, #0000 calc(var(--k) * .95 - 1px), #000 calc(var(--k) * .95));
+.morso { position: absolute; inset: 0; }
+/* Il morso sono tre cerchi tolti con una maschera, solo quando la meta è scelta. Mai a riposo e sempre fino al 100%: Safari non disegna le sfumature di raggio zero, e gli strati sparirebbero */
+.scelta .morso {
+  -webkit-mask: radial-gradient(circle at 92% 17cqw, #0000 calc(var(--k) - 1px), #000 var(--k), #000 100%), radial-gradient(circle at 73% 1.5cqw, #0000 calc(var(--k) * .92 - 1px), #000 calc(var(--k) * .92), #000 100%), radial-gradient(circle at 101% 38cqw, #0000 calc(var(--k) * .95 - 1px), #000 calc(var(--k) * .95), #000 100%);
+  mask: radial-gradient(circle at 92% 17cqw, #0000 calc(var(--k) - 1px), #000 var(--k), #000 100%), radial-gradient(circle at 73% 1.5cqw, #0000 calc(var(--k) * .92 - 1px), #000 calc(var(--k) * .92), #000 100%), radial-gradient(circle at 101% 38cqw, #0000 calc(var(--k) * .95 - 1px), #000 calc(var(--k) * .95), #000 100%);
   -webkit-mask-composite: source-in; mask-composite: intersect; }
 .forma { position: absolute; inset: 0; border-radius: 44cqw 44cqw 9cqw 9cqw; overflow: hidden; display: flex; flex-direction: column; }
 .ghiaccio { --k: calc(var(--m) - 3.2cqw); } .ghiaccio .forma { background: #fff; background: color-mix(in srgb, var(--c) 40%, #fff); }
@@ -73,8 +75,7 @@ button { cursor: pointer; }
 @media (hover: hover) { .voglio:hover { background: #ffffff8c; } }
 .voglio[aria-pressed=true] { background: var(--anguria); } .voglio[aria-pressed=true] .ico { display: block; }
 .scelte { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
-.gruppo { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-width: 0; }
-.gruppo legend { float: left; padding: 0; }
+.gruppo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-width: 0; }
 .seg { display: inline-flex; border: 2px solid var(--mora); border-radius: 99px; overflow: hidden; background: #ffffff80; }
 .seg button { border: 0; background: none; min-height: 42px; padding: 0 16px; line-height: 1; white-space: nowrap; }
 @media (hover: hover) { .seg button:hover { background: #fff; } }
@@ -361,7 +362,7 @@ function ghiacciolo(m, v, tutte, sizes) {
 }
 const prezzo = (m, v) => `<span class="prezzo" data-prezzo="${esc(m.id)}/${esc(v.id)}">${tondo(conto(m, v))}</span>`;
 const voglio = m => `<button type="button" class="voglio" data-scegli="${esc(m.id)}" aria-pressed="${stato.scelte.includes(m.id)}">${ico("ok")}<span>La voglio<span class="vh">: ${esc(m.nome)}</span></span></button>`;
-const seg = (nome, chiave, voci) => `<fieldset class="gruppo"><legend>${nome}</legend><div class="seg">${voci.map(([k, t]) => `<button type="button" data-k="${chiave}" data-v="${k}" aria-pressed="${stato[chiave] === k}">${t}</button>`).join("")}</div></fieldset>`;
+const seg = (nome, chiave, voci) => `<div class="gruppo" role="group" aria-label="${nome}"><span aria-hidden="true">${nome}</span><div class="seg">${voci.map(([k, t]) => `<button type="button" data-k="${chiave}" data-v="${k}" aria-pressed="${stato[chiave] === k}">${t}</button>`).join("")}</div></div>`;
 const comandi = () => seg("Si parte da", "citta", [["Roma", "Roma"], ["Milano", "Milano"]]) + seg("Case", "fascia", FASCE.map(f => [f, CASE[f]]));
 
 // ---------- Prima pagina ----------
@@ -416,7 +417,7 @@ function paginaMeta(m, v) {
     <header class="testa"><div class="largo">
       <div class="titolo"><h1 id="titolo" tabindex="-1">${esc(m.nome)}</h1><p class="frase">${esc(m.frase)}</p>${errori()}</div>
       <div class="comandi"><div class="importo"><p class="cifra">${prezzo(m, v)} a testa, tutto compreso</p>${voglio(m)}</div>
-        <div class="scelte">${m.versioni.length > 1 ? `<fieldset class="gruppo"><legend>Durata</legend><div class="seg">${m.versioni.map(x => `<button type="button" data-ver="${esc(m.id)}/${esc(x.id)}" aria-pressed="${x === v}">${esc(x.nome)}</button>`).join("")}</div></fieldset>` : ""}${comandi()}</div>
+        <div class="scelte">${m.versioni.length > 1 ? `<div class="gruppo" role="group" aria-label="Durata"><span aria-hidden="true">Durata</span><div class="seg">${m.versioni.map(x => `<button type="button" data-ver="${esc(m.id)}/${esc(x.id)}" aria-pressed="${x === v}">${esc(x.nome)}</button>`).join("")}</div></div>` : ""}${comandi()}</div>
         <p class="salti"><a href="${qui}/giro">Il giro</a><a href="${qui}/volo">Il volo</a><a href="${qui}/conto">Il conto</a>${sa ? `<a href="${qui}/sapere">Da sapere</a>` : ""}</p></div>
       <div class="anatomia${stato.scelte.includes(m.id) ? " scelta" : ""}" data-gusto="${esc(m.id)}">${ghiacciolo(m, v, true, "(max-width: 860px) 44vw, 220px")}
         <ol class="etichette">${v.tappe.map((t, i) => `<li class="${t.notti === 1 ? "una" : ""}" style="--n:${t.notti}"><a href="${qui}/tappa-${i + 1}"><b>${esc(t.dove)}</b><small>${t.notti === 1 ? nn(1) : nn(t.notti) + ", " + periodo(t.dal, t.notti)}</small></a></li>`).join("")}</ol></div>
