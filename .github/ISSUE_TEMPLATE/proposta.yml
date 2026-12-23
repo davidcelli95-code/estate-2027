@@ -1,0 +1,35 @@
+name: Proposta per il viaggio
+description: Un alloggio, un'attività, un volo o una meta nuova. Compare da sola nella pagina.
+title: "Scrivi qui un titolo breve"
+body:
+  - type: dropdown
+    id: meta
+    attributes:
+      label: Meta
+      options: [Brasile, Costa Rica, Azzorre, Sri Lanka, Namibia, Una meta nuova, Vale per tutte]
+    validations:
+      required: true
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo
+      options: [Alloggio, Attività, Volo, Tappa, Ristorante o locale, Altro]
+    validations:
+      required: true
+  - type: textarea
+    id: descrizione
+    attributes:
+      label: Descrizione
+      description: Cos'è e perché ti piace.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      placeholder: https://
+  - type: input
+    id: prezzo
+    attributes:
+      label: Prezzo
+      placeholder: Per esempio 40 € a testa
