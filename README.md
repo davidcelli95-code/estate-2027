@@ -37,6 +37,8 @@ Se qualcosa si rompe, la pagina dice quale file ha l'errore e le altre mete cont
 
 Il ghiacciolo si disegna da solo: ogni strato è una tappa, alto quanto le notti. Con le foto in `luoghi` mostra i posti, senza foto resta a colori.
 
+Nel calendario il colore viene da `tipo`, scritto su ogni tappa: `mare`, `natura`, `movida`, `citta` o `passaggio`. Il primo riempie lo strato, gli altri diventano le strisce sotto. Se non sei d'accordo con un colore, si cambia lì.
+
 ## Cosa significano i numeri
 
 - I prezzi sono stati visti il 23 dicembre 2026 su Skyscanner e Booking per 5 adulti. Non sono bloccati.

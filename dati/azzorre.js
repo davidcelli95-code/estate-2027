@@ -103,7 +103,7 @@ meta({
       nota: "Tre isole. Si inizia e si finisce a São Miguel.",
       tappe: [
         {
-          dove: "São Miguel, ovest",
+          dove: "São Miguel, ovest", tipo: ["natura"],
           breve: "São Miguel",
           dal: "2027-08-02",
           notti: 4,
@@ -111,7 +111,7 @@ meta({
           testo: "Sete Cidades, Lagoa do Fogo, canyoning, balene e delfini.",
         },
         {
-          dove: "Faial",
+          dove: "Faial", tipo: ["natura", "movida"],
           dal: "2027-08-06",
           notti: 2,
           arrivo: "volo",
@@ -119,14 +119,14 @@ meta({
           testo: "Volo interno. Capelinhos, Caldeira, gin tonic da Peter e, probabilmente, la Semana do Mar.",
         },
         {
-          dove: "Pico",
+          dove: "Pico", tipo: ["natura"],
           dal: "2027-08-08",
           notti: 3,
           alloggio: "pico",
           testo: "Traghetto di 30 minuti. Salita al vulcano, 2.351 m, e vigneti UNESCO.",
         },
         {
-          dove: "São Miguel, est",
+          dove: "São Miguel, est", tipo: ["natura", "mare"],
           breve: "São Miguel",
           dal: "2027-08-11",
           notti: 3,
@@ -178,7 +178,7 @@ meta({
       nota: "Due basi, con Faial in giornata.",
       tappe: [
         {
-          dove: "São Miguel",
+          dove: "São Miguel", tipo: ["natura"],
           luogo: "São Miguel, ovest",
           dal: "2027-08-02",
           notti: 3,
@@ -186,7 +186,7 @@ meta({
           testo: "Sete Cidades, Lagoa do Fogo, balene e delfini.",
         },
         {
-          dove: "Pico",
+          dove: "Pico", tipo: ["natura"],
           dal: "2027-08-05",
           notti: 3,
           arrivo: "volo",
@@ -194,7 +194,7 @@ meta({
           testo: "Volo interno. Salita al vulcano, vigneti, Faial in giornata col traghetto.",
         },
         {
-          dove: "São Miguel",
+          dove: "São Miguel", tipo: ["natura", "mare"],
           luogo: "São Miguel, est",
           dal: "2027-08-08",
           notti: 3,

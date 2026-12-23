@@ -101,29 +101,29 @@ meta({
       nota: "Fauna e foresta all'inizio, mare alla fine.",
       tappe: [
         {
-          dove: "Alajuela",
+          dove: "Alajuela", tipo: ["passaggio"],
           dal: "2027-08-02",
           notti: 1,
           alloggio: "alajuela",
           testo: "Vicino all'aeroporto. Si atterra alle 16:20 da Milano, alle 20:19 da Roma.",
         },
         {
-          dove: "Tortuguero",
+          dove: "Tortuguero", tipo: ["natura"],
           dal: "2027-08-03",
           notti: 2,
           alloggio: "tortuguero",
           testo: "Si arriva solo in barca. Uscita notturna con guida per la tartaruga verde.",
         },
-        { dove: "La Fortuna", dal: "2027-08-05", notti: 3, alloggio: "fortuna", testo: "Vulcano Arenal, terme, cascata, canyoning, rafting." },
+        { dove: "La Fortuna", tipo: ["natura"], dal: "2027-08-05", notti: 3, alloggio: "fortuna", testo: "Vulcano Arenal, terme, cascata, canyoning, rafting." },
         {
-          dove: "Monteverde",
+          dove: "Monteverde", tipo: ["natura"],
           dal: "2027-08-08",
           notti: 2,
           alloggio: "monteverde",
           testo: "Foresta nuvolosa, ponti sospesi, zipline, camminata notturna.",
         },
-        { dove: "Sámara", dal: "2027-08-10", notti: 3, alloggio: "samara", testo: "Mare e surf in una baia riparata." },
-        { dove: "Alajuela", dal: "2027-08-13", notti: 1, alloggio: "alajuela", testo: "Rientro, 4–5 ore di strada. Il 14 si vola intorno alle 13." },
+        { dove: "Sámara", tipo: ["mare"], dal: "2027-08-10", notti: 3, alloggio: "samara", testo: "Mare e surf in una baia riparata." },
+        { dove: "Alajuela", tipo: ["passaggio"], dal: "2027-08-13", notti: 1, alloggio: "alajuela", testo: "Rientro, 4–5 ore di strada. Il 14 si vola intorno alle 13." },
       ],
       voli: [
         {

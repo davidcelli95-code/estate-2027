@@ -123,19 +123,19 @@ meta({
       nome: "11 notti",
       nota: "Prima templi ed elefanti, poi la costa est, infine le colline.",
       tappe: [
-        { dove: "Negombo", dal: "2027-08-02", notti: 1, alloggio: "negombo", testo: "Vicino all'aeroporto di Colombo." },
-        { dove: "Sigiriya", dal: "2027-08-03", notti: 2, alloggio: "sigiriya", testo: "Alba da Pidurangala, la rocca, elefanti a Minneriya." },
-        { dove: "Nilaveli", dal: "2027-08-05", notti: 2, alloggio: "nilaveli", testo: "Snorkeling a Pigeon Island, mare calmo." },
-        { dove: "Arugam Bay", dal: "2027-08-07", notti: 2, alloggio: "arugam", testo: "Circa 5 ore lungo la costa. Surf e serate." },
-        { dove: "Ella", dal: "2027-08-09", notti: 2, alloggio: "ella", testo: "Circa 3 ore di van. Nine Arch Bridge, trekking facili." },
+        { dove: "Negombo", tipo: ["passaggio"], dal: "2027-08-02", notti: 1, alloggio: "negombo", testo: "Vicino all'aeroporto di Colombo." },
+        { dove: "Sigiriya", tipo: ["natura", "citta"], dal: "2027-08-03", notti: 2, alloggio: "sigiriya", testo: "Alba da Pidurangala, la rocca, elefanti a Minneriya." },
+        { dove: "Nilaveli", tipo: ["mare"], dal: "2027-08-05", notti: 2, alloggio: "nilaveli", testo: "Snorkeling a Pigeon Island, mare calmo." },
+        { dove: "Arugam Bay", tipo: ["mare", "movida"], dal: "2027-08-07", notti: 2, alloggio: "arugam", testo: "Circa 5 ore lungo la costa. Surf e serate." },
+        { dove: "Ella", tipo: ["natura"], dal: "2027-08-09", notti: 2, alloggio: "ella", testo: "Circa 3 ore di van. Nine Arch Bridge, trekking facili." },
         {
-          dove: "Kandy",
+          dove: "Kandy", tipo: ["citta"],
           dal: "2027-08-11",
           notti: 1,
           alloggio: "kandy",
           testo: "Treno tra le piantagioni di tè, se la linea è tutta aperta. Tempio del Dente e, con fortuna, la Perahera.",
         },
-        { dove: "Negombo", dal: "2027-08-12", notti: 1, alloggio: "negombo", testo: "Circa 3 ore di van. Il 13 si vola alle 11:25." },
+        { dove: "Negombo", tipo: ["passaggio"], dal: "2027-08-12", notti: 1, alloggio: "negombo", testo: "Circa 3 ore di van. Il 13 si vola alle 11:25." },
       ],
       voli: [
         {

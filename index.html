@@ -119,11 +119,16 @@ button { cursor: pointer; }
 @media (hover: hover) { .rigo:hover { background: var(--brina); box-shadow: -14px 0 0 var(--brina), 14px 0 0 var(--brina); } }
 .rigo:hover .chi { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .rigo .nomi { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.steso { display: flex; position: relative; height: 46px; }
+.steso { display: flex; position: relative; height: 52px; }
 .steso .stecco { position: absolute; left: calc(100% - 3px); top: 32%; width: 26px; height: 36%; aspect-ratio: auto; margin: 0; border-radius: 0 99px 99px 0; background: linear-gradient(#C98F49, #F3D2A0 35%, #E9BE82 66%, #B97B3A); box-shadow: inset 6px 0 5px -4px #6a3f14a6; }
-.pezzo { flex: none; width: calc(var(--n) / var(--t) * 100%); background: var(--s); display: flex; align-items: center; padding: 0 7px; font-size: .9rem; font-weight: 650; line-height: 1; } .pezzo.una { font-size: .71rem; letter-spacing: -.015em; padding: 0 2px 0 4px; }
-.pezzo b { font-weight: inherit; white-space: nowrap; overflow: hidden; } .pezzo.tagliato b { visibility: hidden; }
-.pezzo.primo { border-radius: 20px 0 0 20px; padding-left: 13px; } .pezzo.una.primo { padding-left: 6px; } .pezzo.ultimo { border-radius: 0 7px 7px 0; } .pezzo.primo.ultimo { border-radius: 20px 7px 7px 20px; }
+.pezzo { flex: none; width: calc(var(--n) / var(--t) * 100% - 2px); margin-right: 2px; background: var(--s); overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; font-size: .9rem; font-weight: 650; }
+.pezzo b { font-weight: inherit; line-height: 1.35; margin: auto 7px; white-space: nowrap; overflow: hidden; } .pezzo.tagliato b { visibility: hidden; }
+.pezzo i { flex: none; height: 13px; background: var(--s); border-top: 2px solid #fff; }
+.pezzo.una { font-size: .7rem; letter-spacing: -.03em; } .pezzo.una b { margin-inline: 3px 0; }
+.pezzo.primo { border-radius: 20px 0 0 20px; } .pezzo.primo b { margin-left: 13px; } .pezzo.una.primo b { margin-left: 5px; } .pezzo.ultimo { border-radius: 0 7px 7px 0; } .pezzo.primo.ultimo { border-radius: 20px 7px 7px 20px; }
+.pezzo.vuoto, .tipi .vuoto { background: repeating-linear-gradient(135deg, #fff 0 4px, var(--riga) 4px 6px); }
+.tipi { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; } .tipi li { display: flex; align-items: center; gap: 8px; }
+.tipi li span { width: 26px; height: 18px; border-radius: 9px 4px 4px 9px; background: var(--s); }
 
 /* Tabella a confronto */
 .confronto { width: 100%; border-collapse: collapse; margin-top: 44px; table-layout: fixed; }
@@ -249,7 +254,7 @@ dialog .azioni { margin-top: 18px; } dialog .chiudi { position: absolute; right:
   .cima nav { gap: 16px; }
   .giorni { grid-template-columns: minmax(0, 1fr); } .giorni > :first-child, .giorni > :last-child { display: none; } .giorni ol, .binario { margin-right: 22px; } .giorni li { font-size: .8rem; padding-left: 3px; }
   .rigo { grid-template-columns: minmax(0, 1fr) auto; row-gap: 7px; padding-block: 12px; } .rigo .binario { grid-column: 1 / -1; grid-row: 2; } .rigo .chi small { display: inline; margin-left: 8px; }
-  .steso { height: 38px; } .steso .stecco { width: 24px; } .pezzo b { display: none; } .pezzo.primo { border-radius: 17px 0 0 17px; } .rigo .nomi { position: static; width: auto; height: auto; clip-path: none; grid-column: 1 / -1; grid-row: 3; font-size: .9rem; line-height: 1.35; color: var(--tenue); }
+  .steso { height: 40px; } .pezzo i { height: 11px; } .steso .stecco { width: 24px; } .pezzo b { display: none; } .pezzo.primo { border-radius: 17px 0 0 17px; } .rigo .nomi { position: static; width: auto; height: auto; clip-path: none; grid-column: 1 / -1; grid-row: 3; font-size: .9rem; line-height: 1.35; color: var(--tenue); }
   .confronto tbody { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; } .confronto tr { grid-column: 1 / -1; } .confronto tr.corta { grid-column: auto; } .confronto tr.corta td { grid-template-columns: minmax(0, 1fr) auto; gap: 4px; }
   .confronto, .confronto tr, .confronto th, .confronto td { display: block; } .confronto { margin-top: 34px; } .confronto thead { display: none; } .confronto tbody th { width: auto; color: var(--mora); font: 400 1.35rem/1.1 var(--tit); border: 0; padding: 26px 0 8px; } .confronto td { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; padding: 8px 0; } .confronto td::before { content: attr(data-m); color: var(--tenue); font-weight: 400; }
   .etichette a { padding-left: 12px; } .etichette b { font-size: 1.05rem; } .etichette small { font-size: .9rem; } .etichette .una a { font-size: .9rem; } .etichette .una b { font-size: .95rem; }
@@ -379,20 +384,25 @@ function primaPagina() {
     <div class="scelte"><p><strong>Prezzi a testa, tutto compreso:</strong> volo, case, spostamenti, cibo, attività e assicurazione.</p>${comandi()}</div>
   </div></header>
   <main>
-    <section class="parte" id="confronto"><div class="largo"><h2 tabindex="-1">A confronto</h2><p>Ogni strato è una tappa, lungo quanto le notti.</p>${calendario(M)}<div id="tabella">${tabella(M)}</div></div></section>
+    <section class="parte" id="confronto"><div class="largo"><h2 tabindex="-1">A confronto</h2><p>Ogni strato è una tappa, lungo quanto le notti. Il colore dice cosa ti aspetta, le strisce sotto cosa c’è in più.</p>${calendario(M)}<div id="tabella">${tabella(M)}</div></div></section>
     ${sezioneIdee()}
     <section class="parte scadenze" id="scadenze"><div class="largo"><h2 tabindex="-1">Cosa decidere, e quando</h2><ol>${scadenze()}</ol></div></section>
   </main>`;
 }
 const errori = () => ERRORI.length ? `<div class="errore"><strong>C’è un errore nei file dei dati, il resto funziona.</strong><br>${ERRORI.map(esc).join("<br>")}<br>Di solito manca una virgola o una virgoletta poco prima di quella riga.</div>` : "";
 
+// che cosa aspetta in ogni tappa: "tipo" nei file dati, il primo conta di più
+const TIPI = { mare: ["Mare", "#5AA2F2"], natura: ["Natura", "#74CF8F"], movida: ["Movida", "#F2606E"], citta: ["Città e cultura", "#FFD04A"], passaggio: ["Di passaggio", "#D8D2E3"] };
+const tipi = t => [].concat(t.tipo || []).map(x => String(x).toLowerCase().replace("à", "a")).filter((x, i, a) => TIPI[x] && a.indexOf(x) === i).slice(0, 3);
+const cheTipo = t => elenco(tipi(t).map(x => TIPI[x][0].toLowerCase())) || "tipo da scrivere";
 function calendario(M) {
   const tt = M.flatMap(m => m.versioni.flatMap(v => v.tappe)); if (!tt.length) return "";
   const ini = Math.min(...tt.map(t => giorno(t.dal))), fin = Math.max(...tt.map(t => giorno(t.dal) + t.notti * G)), n = Math.round((fin - ini) / G);
   const gg = Array.from({ length: n }, (_, i) => { const t = ini + i * G; return `<li${new Date(t).getUTCDay() % 6 ? "" : ' class="festa"'}>${new Date(t).getUTCDate()}<span><br>${fmt(t, { weekday: "short" })}</span></li>`; }).join("");
-  return `<div class="cal" style="--g:${n}"><div class="giorni" aria-hidden="true"><span></span><ol>${gg}</ol><span></span></div>${M.flatMap(m => m.versioni.map(v => {
-    const c = colori(m), a = Math.round((giorno(v.tappe[0].dal) - ini) / G), tot = v.tappe.reduce((s, t) => s + t.notti, 0);
-    return `<a class="rigo" href="#${esc(m.id)}/${esc(v.id)}"><span class="chi">${esc(m.nome)}<small>${esc(v.nome)}</small></span><span class="binario"><span class="steso" style="--t:${tot};grid-column:${a + 1}/span ${tot}">${v.tappe.map((t, i) => `<span class="pezzo${i ? "" : " primo"}${i === v.tappe.length - 1 ? " ultimo" : ""}${t.notti === 1 ? " una" : ""}" style="--n:${t.notti};--s:${esc(c[i % 2])}" title="${esc(t.dove)}, ${nn(t.notti)}" aria-hidden="true"><b>${esc(t.breve || t.dove)}</b></span>`).join("")}<i class="stecco"></i></span></span>${prezzo(m, v)}<span class="nomi">${esc(v.tappe.map(t => (t.breve || t.dove) + " " + t.notti).join(", "))}</span></a>`;
+  const usati = new Set(tt.flatMap(tipi)), chiave = Object.keys(TIPI).filter(k => usati.has(k)).map(k => `<li><span style="--s:${TIPI[k][1]}"></span>${TIPI[k][0]}</li>`).join("") + (tt.some(t => !tipi(t).length) ? '<li><span class="vuoto"></span>Da scrivere</li>' : "");
+  return `<ul class="tipi" aria-label="Legenda dei colori">${chiave}</ul><div class="cal" style="--g:${n}"><div class="giorni" aria-hidden="true"><span></span><ol>${gg}</ol><span></span></div>${M.flatMap(m => m.versioni.map(v => {
+    const a = Math.round((giorno(v.tappe[0].dal) - ini) / G), tot = v.tappe.reduce((s, t) => s + t.notti, 0);
+    return `<a class="rigo" href="#${esc(m.id)}/${esc(v.id)}"><span class="chi">${esc(m.nome)}<small>${esc(v.nome)}</small></span><span class="binario"><span class="steso" style="--t:${tot};grid-column:${a + 1}/span ${tot}">${v.tappe.map((t, i) => { const [x, ...altri] = tipi(t); return `<span class="pezzo${x ? "" : " vuoto"}${i ? "" : " primo"}${i === v.tappe.length - 1 ? " ultimo" : ""}${t.notti === 1 ? " una" : ""}" style="--n:${t.notti}${x ? ";--s:" + TIPI[x][1] : ""}" title="${esc(t.dove)}, ${nn(t.notti)}: ${esc(cheTipo(t))}" aria-hidden="true"><b>${esc(t.breve || t.dove)}</b>${altri.map(k => `<i style="--s:${TIPI[k][1]}"></i>`).join("")}</span>`; }).join("")}<i class="stecco"></i></span></span>${prezzo(m, v)}<span class="nomi">${v.tappe.map(t => `${esc((t.breve || t.dove) + " " + t.notti)}<span class="vh"> (${esc(cheTipo(t))})</span>`).join(", ")}</span></a>`;
   })).join("")}</div>`;
 }
 function tabella(M) {

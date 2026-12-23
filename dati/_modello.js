@@ -31,9 +31,10 @@ meta({
       nome: "12 notti",
       nota: "Com'è fatto il giro.",
       tappe: [
+        // "tipo" colora il calendario: mare, natura, movida, citta, passaggio. Il primo è quello che conta di più, al massimo tre
         // "alloggio" è il nome di una voce in "alloggi" qui sotto
-        { dove: "Prima tappa", dal: "2027-08-02", notti: 4, alloggio: "prima", testo: "Cosa si fa." },
-        { dove: "Seconda tappa", dal: "2027-08-06", notti: 8, testo: "Cosa si fa." },
+        { dove: "Prima tappa", tipo: ["mare", "movida"], dal: "2027-08-02", notti: 4, alloggio: "prima", testo: "Cosa si fa." },
+        { dove: "Seconda tappa", tipo: ["natura"], dal: "2027-08-06", notti: 8, testo: "Cosa si fa." },
       ],
       voli: [
         // "scelto: true" è il volo usato nel conto. Prezzi a testa.

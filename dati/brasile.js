@@ -111,7 +111,7 @@ meta({
       nota: "Si atterra a Fortaleza e si va dritti a Jeri. Rio alla fine.",
       tappe: [
         {
-          dove: "Jericoacoara",
+          dove: "Jericoacoara", tipo: ["mare", "movida"],
           breve: "Jeri",
           dal: "2027-08-01",
           notti: 4,
@@ -120,7 +120,7 @@ meta({
             "Volo in arrivo a Fortaleza alle 15:20, poi 5–6 ore di transfer privato: a Jeri verso le 21–22. Lagune, buggy tra le dune, kite, serate.",
         },
         {
-          dove: "Manaus",
+          dove: "Manaus", tipo: ["passaggio"],
           dal: "2027-08-05",
           notti: 1,
           arrivo: "volo",
@@ -128,16 +128,16 @@ meta({
           testo: "Da Jeri si parte la mattina. Volo alle 21:35, arrivo alle 00:05.",
         },
         {
-          dove: "Lodge nella foresta",
+          dove: "Lodge nella foresta", tipo: ["natura"],
           breve: "Foresta",
           dal: "2027-08-06",
           notti: 3,
           alloggio: "lodge",
           testo: "Canoa, camminate, caimani di notte, delfini rosa. Due giorni pieni.",
         },
-        { dove: "Manaus", dal: "2027-08-09", notti: 1, alloggio: "manaus", testo: "Rientro dal lodge, Teatro Amazonas." },
+        { dove: "Manaus", tipo: ["passaggio", "citta"], dal: "2027-08-09", notti: 1, alloggio: "manaus", testo: "Rientro dal lodge, Teatro Amazonas." },
         {
-          dove: "Rio de Janeiro",
+          dove: "Rio de Janeiro", tipo: ["citta", "movida", "mare"],
           breve: "Rio",
           dal: "2027-08-10",
           notti: 4,
@@ -204,7 +204,7 @@ meta({
       nota: "Al contrario: prima Rio, il mare alla fine, con due notti a Fortaleza.",
       tappe: [
         {
-          dove: "Rio de Janeiro",
+          dove: "Rio de Janeiro", tipo: ["citta", "movida", "mare"],
           breve: "Rio",
           dal: "2027-07-31",
           notti: 4,
@@ -212,7 +212,7 @@ meta({
           testo: "Da Roma si arriva alle 20:15 di sabato. Da Milano alle 05:05 di domenica, quindi la prima notte salta.",
         },
         {
-          dove: "Lodge nella foresta",
+          dove: "Lodge nella foresta", tipo: ["natura"],
           breve: "Foresta",
           dal: "2027-08-04",
           notti: 3,
@@ -220,9 +220,9 @@ meta({
           alloggio: "lodge",
           testo: "Volo alle 07:35, arrivo alle 10:45, poi trasferimento al lodge.",
         },
-        { dove: "Manaus", dal: "2027-08-07", notti: 1, alloggio: "manaus", testo: "Notte corta: il volo parte alle 03:50." },
+        { dove: "Manaus", tipo: ["passaggio"], dal: "2027-08-07", notti: 1, alloggio: "manaus", testo: "Notte corta: il volo parte alle 03:50." },
         {
-          dove: "Fortaleza",
+          dove: "Fortaleza", tipo: ["passaggio", "mare"],
           dal: "2027-08-08",
           notti: 1,
           arrivo: "volo",
@@ -230,14 +230,14 @@ meta({
           testo: "Arrivo alle 08:15, giornata tranquilla a Praia do Futuro.",
         },
         {
-          dove: "Jericoacoara",
+          dove: "Jericoacoara", tipo: ["mare", "movida"],
           breve: "Jeri",
           dal: "2027-08-09",
           notti: 4,
           alloggio: "jeri",
           testo: "Transfer di 5–6 ore. Lagune, dune, kite, serate.",
         },
-        { dove: "Fortaleza", dal: "2027-08-13", notti: 1, alloggio: "fortaleza", testo: "Ultima sera. Il 14 si vola alle 12:45." },
+        { dove: "Fortaleza", tipo: ["passaggio"], dal: "2027-08-13", notti: 1, alloggio: "fortaleza", testo: "Ultima sera. Il 14 si vola alle 12:45." },
       ],
       voli: [
         {
